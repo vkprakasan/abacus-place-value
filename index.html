@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>അബാക്കസ് മുത്തുകൾ</title>
+<meta name="claude:search" content="Malayalam classroom abacus game for place value. Children drag beads from a pile onto hundreds, tens and ones rods to make a number, or read a given abacus and type the number. Colourful beads, big number display, works by touch or mouse.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;800&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<style>
+/* Layout: one column workbench; big target number on top, rods in the middle, bead pile below */
+:root{--bg:#fbf8f1;--surface:#fff;--ink:#1d2433;--muted:#5f6779;--line:#e2dccd;--h:#7c3aed;--hs:#f3edff;--t:#2563eb;--ts:#e8f0fe;--o:#c2410c;--os:#fff1e0;--ok:#0f766e;--oks:#e6f6f3;--no:#b91c1c;--nos:#fdecec;--wood:#b98a52;
+--display:'Anek Malayalam','Noto Sans Malayalam',sans-serif;--body:'Noto Sans Malayalam','Anek Malayalam',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171526;--surface:#201d35;--ink:#f1eefc;--muted:#b3adc9;--line:#37325a;--h:#a78bfa;--hs:#2b2452;--t:#7aa7ff;--ts:#1d2a52;--o:#ff9a57;--os:#3b2616;--ok:#4fd1bd;--oks:#173a37;--no:#ff8a8a;--nos:#3d1d22;--wood:#8a6538;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171526;--surface:#201d35;--ink:#f1eefc;--muted:#b3adc9;--line:#37325a;--h:#a78bfa;--hs:#2b2452;--t:#7aa7ff;--ts:#1d2a52;--o:#ff9a57;--os:#3b2616;--ok:#4fd1bd;--oks:#173a37;--no:#ff8a8a;--nos:#3d1d22;--wood:#8a6538;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;padding-block:1rem 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));-webkit-user-select:none;user-select:none}
+.wrap{max-width:46rem;margin:0 auto}
+h1,h2{font-family:var(--display);margin:.2rem 0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.8rem,6vw,2.5rem)}h2{font-size:1.35rem}
+.kicker{color:var(--muted);font-size:.9rem}
+.sub{color:var(--muted);margin:.2rem 0 .8rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1rem;margin-top:.8rem}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:.55rem 1rem;background:var(--h);color:#fff;cursor:pointer;min-height:44px}
+button.alt{background:var(--ok)} button.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border-radius:0;background:var(--surface);color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--h);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.target{text-align:center;margin:.4rem 0 .6rem}
+.target small{display:block;color:var(--muted)}
+.target .num{font-family:var(--display);font-weight:800;font-size:clamp(3rem,14vw,5rem);line-height:1.05;letter-spacing:.02em}
+.frame{background:linear-gradient(#c99a62,var(--wood));padding:12px 12px 0;border-radius:16px 16px 12px 12px;box-shadow:0 6px 0 #0002}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--surface);border-radius:8px 8px 0 0}
+.col{text-align:center;transition:background .15s;position:relative;padding-top:.3rem}
+.col.H{--c:var(--h)}.col.T{--c:var(--t)}.col.O{--c:var(--o)}
+.col.over{background:color-mix(in srgb,var(--c) 14%,transparent)}
+.col+.col{border-left:1px dashed var(--line)}
+.rod{position:relative;height:calc(9*34px + 14px);margin:.2rem auto 0;width:100%;display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:4px;touch-action:none}
+.rod::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:linear-gradient(90deg,#8a8a93,#d9d9df,#8a8a93);border-radius:4px}
+.base{height:26px;margin:0 -1px;background:linear-gradient(#d6a96b,#a57a45);box-shadow:inset 0 3px 0 #fff4,inset 0 -3px 0 #0003}
+.lab{background:var(--surface);padding:.35rem .2rem .5rem;margin:0 0 0;border-radius:0 0 8px 8px}
+.lab .n{display:block;font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--c);line-height:1.2}
+.lab h3{margin:0;font-family:var(--display);font-size:.95rem;color:var(--c)}
+.frame .lab{margin-top:0}
+.bead{position:relative;z-index:1;width:min(78%,84px);height:30px;margin-top:4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9,transparent 45%),var(--c,#888);box-shadow:inset 0 -3px 0 #0003;cursor:grab;touch-action:none;flex:none}
+.bead.pop{animation:pop .25s}
+@keyframes pop{from{transform:scale(.4)}to{transform:scale(1)}}
+.cnt{font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--c)}
+.val{color:var(--muted);font-size:.9rem}
+.pile{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:.6rem;border:2px dashed var(--line);border-radius:14px;min-height:60px;touch-action:none}
+.pile .bead{--c:#9a8fc4;width:38px;height:38px;margin:0}
+.pile.sel .bead.sel{outline:3px solid var(--ink)}
+.hint{color:var(--muted);text-align:center;font-size:.92rem;margin:.4rem 0 0}
+.ghost-bead{position:fixed;z-index:50;width:40px;height:40px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 30%,#fff9,transparent 45%),#9a8fc4;box-shadow:0 6px 14px #0005;transform:translate(-50%,-50%)}
+.live{text-align:center;font-family:var(--display);font-weight:700;font-size:1.15rem;margin:.7rem 0 0;min-height:2rem}
+.cheer{display:flex;align-items:center;gap:.8rem;margin-top:.6rem;padding:.6rem .8rem;border-radius:14px;background:var(--oks);color:var(--ok)}
+.cheer svg{width:96px;height:112px;flex:none}
+.cheer .big{font-family:var(--display);font-weight:800;font-size:1.8rem;line-height:1.1}
+.cheer .tx{font-weight:600}
+.arm{transform-box:view-box;animation:clapL .5s ease-in-out infinite alternate}
+.arm.r{animation-name:clapR}
+@keyframes clapL{from{transform:rotate(-55deg)}to{transform:rotate(0)}}
+@keyframes clapR{from{transform:rotate(55deg)}to{transform:rotate(0)}}
+.scr{transform-box:view-box;transform-origin:60px 100px;animation:scr .7s ease-in-out infinite alternate}
+.scr.r{animation-direction:alternate-reverse}
+@keyframes scr{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(2deg) translateY(2px)}}
+.spark{animation:tw .6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.retry{display:flex;align-items:center;gap:.8rem;margin-top:.6rem;padding:.6rem .8rem;border-radius:14px;background:var(--os);color:var(--o)}
+.retry svg{width:96px;height:112px;flex:none}
+.retry .big{font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1.15}
+.retry .tx{font-weight:600}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.msg{margin-top:.6rem;padding:.6rem .8rem;border-radius:10px;font-weight:600}
+.msg.ok{background:var(--oks);color:var(--ok)}.msg.no{background:var(--nos);color:var(--no)}
+.ans{display:flex;gap:.5rem;justify-content:center;align-items:center;margin-top:.7rem}
+.ans input{width:7rem;font:inherit;font-size:1.4rem;text-align:center;padding:.3rem;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.score{display:flex;gap:1rem;color:var(--muted);font-size:.95rem}
+.score b{color:var(--ink);font-family:var(--display);font-size:1.1rem}
+ol{padding-left:1.2rem}li{margin:.4rem 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<div class="kicker">ക്ലാസ് 3 · യൂണിറ്റ് 3 · ആയിരം... ആയിരം...</div>
+<h1>അബാക്കസ് മുത്തുകൾ</h1>
+<p class="sub">മുത്തുകൾ എടുത്ത് നൂറ്, പത്ത്, ഒന്ന് കമ്പികളിൽ ഇടൂ. കമ്പി മാറുമ്പോൾ മുത്തിന്റെ വിലയും മാറും.</p>
+
+<div class="panel">
+  <div class="bar">
+    <div class="seg" role="group" aria-label="കളിയുടെ രീതി" id="modeSeg">
+      <button type="button" data-m="make" aria-pressed="true">സംഖ്യ ഉണ്ടാക്കാം</button>
+      <button type="button" data-m="read" aria-pressed="false">അബാക്കസ് വായിക്കാം</button>
+      <button type="button" data-m="free" aria-pressed="false">സ്വതന്ത്രം</button>
+    </div>
+    <span style="flex:1"></span>
+    <div class="score" aria-live="polite">ശരി: <b id="sc">0</b> തുടർച്ച: <b id="st">0</b></div>
+  </div>
+
+  <div class="target"><small id="tsmall"></small><div class="num" id="tnum">000</div></div>
+
+  <div class="pile" id="pile" aria-label="മുത്തുകളുടെ കൂമ്പാരം"></div>
+  <div class="frame" style="margin-top:.7rem"><div class="board" id="board">
+    <div class="col H" data-k="h"><div class="cnt" id="ch">0</div><div class="rod" id="rh"></div><div class="base" aria-hidden="true"></div><div class="lab"><span class="n">100</span><div class="val" id="vh">= 0</div></div></div>
+    <div class="col T" data-k="t"><div class="cnt" id="ct">0</div><div class="rod" id="rt"></div><div class="base" aria-hidden="true"></div><div class="lab"><span class="n">10</span><div class="val" id="vt">= 0</div></div></div>
+    <div class="col O" data-k="o"><div class="cnt" id="co">0</div><div class="rod" id="ro"></div><div class="base" aria-hidden="true"></div><div class="lab"><span class="n">1</span><div class="val" id="vo">= 0</div></div></div>
+  </div></div>
+  <p class="hint" id="hint">മുത്ത് വലിച്ച് കമ്പിയിൽ ഇടൂ. മുത്തിൽ തൊട്ടശേഷം കമ്പിയിൽ തൊട്ടാലും മതി. കമ്പിയിലെ മുത്തിൽ തൊട്ടാൽ അത് തിരിച്ചുപോകും.</p>
+  <div class="live" id="live" aria-live="polite"></div>
+
+  <div id="makeUI" class="bar" style="justify-content:center;margin-top:.5rem">
+    <button type="button" id="chk">ശരിയാണോ?</button>
+    <button type="button" class="ghost" id="clr">എല്ലാം മാറ്റുക</button>
+    <button type="button" class="alt" id="nxt">അടുത്ത സംഖ്യ</button>
+  </div>
+  <div id="readUI" hidden>
+    <div class="ans"><label for="guess">ഈ അബാക്കസിലെ സംഖ്യ</label><input id="guess" type="number" inputmode="numeric" min="0" max="999"><button type="button" id="gchk">പരിശോധിക്കൂ</button></div>
+    <div class="bar" style="justify-content:center;margin-top:.5rem"><button type="button" class="alt" id="gnxt">അടുത്ത അബാക്കസ്</button></div>
+  </div>
+  <div id="msg" aria-live="polite"></div>
+</div>
+
+<div class="panel">
+  <h2>അധ്യാപകർക്ക്</h2>
+  <ol>
+    <li><b>ആദ്യം മൂർത്തമായി:</b> ഈർക്കിൽ കെട്ടുകൾ കൊണ്ട് സംഖ്യ ഉണ്ടാക്കിയ ശേഷം മാത്രം അബാക്കസിലേക്ക് പോകുക. ഇത് “ചിത്രം/ചിഹ്നം” ഘട്ടത്തിലേക്കുള്ള പാലമാണ്.</li>
+    <li><b>സംഖ്യ ഉണ്ടാക്കാം:</b> ഓരോ കുട്ടിയും 125 പോലെ ഒരു സംഖ്യ ഉണ്ടാക്കുന്നു. “നൂറിന്റെ കമ്പിയിൽ ഒരു മുത്ത് എന്നാൽ എത്ര?” എന്ന് ചോദിക്കുക.</li>
+    <li><b>അബാക്കസ് വായിക്കാം:</b> ചിത്രം കണ്ട് സംഖ്യ എഴുതാൻ പഠിക്കുന്നു. ഒഴിഞ്ഞ കമ്പി (0) ശ്രദ്ധിപ്പിക്കുക.</li>
+    <li><b>ചോദിക്കാം:</b> 9 മുത്തിനു ശേഷം ഒരെണ്ണം കൂടി ഇടണമെങ്കിൽ എന്തു ചെയ്യും? (പത്ത് ഒന്ന് = ഒരു പത്ത്). ഈ പേജിൽ ഒരു കമ്പിയിൽ 9 മുത്ത് മാത്രം.</li>
+    <li><b>ഗ്രൂപ്പ് കളി:</b> ഒരു ടീം സംഖ്യ പറയുന്നു, മറ്റേ ടീം അബാക്കസിൽ ഉണ്ടാക്കുന്നു. പിന്നെ റോൾ മാറും.</li>
+  </ol>
+</div>
+</div>
+
+<script>
+(function(){
+var K=['h','t','o'],P={h:100,t:10,o:1},MAX=9,PILE=10;
+var S={h:0,t:0,o:0},mode='make',target=0,solved=false,sc=0,st=0,sel=false;
+function $(i){return document.getElementById(i)}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function newNum(){var h=rnd(1,9),t=rnd(0,9),o=rnd(0,9),r=Math.random();if(r<.25)t=0;else if(r<.4)o=0;return h*100+t*10+o}
+function digits(n){return {h:Math.floor(n/100),t:Math.floor(n/10)%10,o:n%10}}
+function total(){return S.h*100+S.t*10+S.o}
+function draw(pop){
+  K.forEach(function(k){
+    var r=$('r'+k);r.innerHTML='';
+    for(var i=0;i<S[k];i++){var b=document.createElement('div');b.className='bead'+(pop===k&&i===S[k]-1?' pop':'');b.setAttribute('data-k',k);b.style.setProperty('--c',getComputedStyle(r.parentNode).getPropertyValue('--c'));r.appendChild(b)}
+    $('c'+k).textContent=S[k];$('v'+k).textContent='= '+(S[k]*P[k]);
+  });
+  var parts=[];K.forEach(function(k){if(S[k]>0)parts.push(S[k]*P[k])});
+  $('live').textContent=total()>0?(mode==='read'?'':total()+' = '+(parts.length?parts.join(' + '):'0')):'';
+  if(mode==='free'){$('tnum').textContent=total()}
+}
+function drawPile(){var p=$('pile');p.innerHTML='';for(var i=0;i<PILE;i++){var b=document.createElement('div');b.className='bead pile-bead'+(sel&&i===0?' sel':'');b.setAttribute('data-p','1');p.appendChild(b)}p.className='pile'+(sel?' sel':'')}
+function add(k){if(solved&&mode==='make'){return}if(S[k]>=MAX){say('no','ഒരു കമ്പിയിൽ 9 മുത്തിൽ കൂടുതൽ വേണ്ട. 10 മുത്ത് ആയാൽ അടുത്ത കമ്പിയിൽ ഒരു മുത്ത് മതി.');return}S[k]++;say('','');draw(k)}
+
+function kid(sad){
+  var girl=Math.random()<.5,skin='#f1c27d',shirt=girl?'#ec4899':'#2563eb',sleeve=girl?'#f9a8d4':'#93c5fd',hair='#3b2a20';
+  var hairSvg=girl?'<circle cx="26" cy="38" r="9" fill="'+hair+'"/><circle cx="94" cy="38" r="9" fill="'+hair+'"/><path d="M30 38a30 30 0 0 1 60 0c-8-10-20-14-30-14s-22 4-30 14z" fill="'+hair+'"/><circle cx="26" cy="30" r="4" fill="#facc15"/><circle cx="94" cy="30" r="4" fill="#facc15"/>'
+    :'<path d="M30 40a30 30 0 0 1 60 0c-6-9-18-12-30-12s-24 3-30 12z" fill="'+hair+'"/>';
+  var arm=function(x,cls,tx){return '<g class="arm '+cls+'" style="transform-origin:'+x+'px 98px"><line x1="'+x+'" y1="98" x2="'+tx+'" y2="80" stroke="'+sleeve+'" stroke-width="12" stroke-linecap="round"/><circle cx="'+tx+'" cy="80" r="7.5" fill="'+skin+'"/></g>'};
+
+  if(sad){
+    var ar=function(sx,ex,hx,cls){return '<g class="scr '+cls+'"><path d="M'+sx+' 100 L'+ex+' 70 L'+hx+' 34" fill="none" stroke="'+sleeve+'" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+hx+'" cy="30" r="7.5" fill="'+skin+'"/></g>'};
+    return '<svg viewBox="0 0 120 140" role="img" aria-label="'+(girl?'തലയിൽ കൈവച്ച പെൺകുട്ടി':'തലയിൽ കൈവച്ച ആൺകുട്ടി')+'">'
+     +'<rect x="34" y="82" width="52" height="52" rx="16" fill="'+shirt+'"/>'
+     +'<circle cx="60" cy="48" r="28" fill="'+skin+'"/>'+hairSvg
+     +'<circle cx="50" cy="50" r="3.2" fill="#1d2433"/><circle cx="70" cy="50" r="3.2" fill="#1d2433"/>'
+     +'<path d="M44 45l11-4M76 45l-11-4" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"/>'
+     +'<circle cx="43" cy="58" r="4.5" fill="#f87171" opacity=".4"/><circle cx="77" cy="58" r="4.5" fill="#f87171" opacity=".4"/>'
+     +'<path d="M50 64q10-6 20 0" fill="none" stroke="#7f1d1d" stroke-width="2.6" stroke-linecap="round"/>'
+     +'<path d="M96 36c-5 8-6 11-6 14a6 6 0 0 0 12 0c0-3-1-6-6-14z" fill="#60a5fa"/>'
+     +ar(38,12,34,'')+ar(82,108,86,'r')+'</svg>';
+  }
+  return '<svg viewBox="0 0 120 140" role="img" aria-label="'+(sad?(girl?'തലയിൽ കൈവച്ച പെൺകുട്ടി':'തലയിൽ കൈവച്ച ആൺകുട്ടി'):(girl?'കൈയടിക്കുന്ന പെൺകുട്ടി':'കൈയടിക്കുന്ന ആൺകുട്ടി'))+'">'
+   +'<path class="spark" d="M12 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#facc15"/><path class="spark" d="M104 8l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#fb923c" style="animation-delay:.25s"/>'
+   +'<rect x="34" y="82" width="52" height="52" rx="16" fill="'+shirt+'"/>'
+   
+   +'<circle cx="60" cy="48" r="28" fill="'+skin+'"/>'+hairSvg
+   +'<circle cx="50" cy="48" r="3.2" fill="#1d2433"/><circle cx="70" cy="48" r="3.2" fill="#1d2433"/>'
+   +'<circle cx="43" cy="57" r="4.5" fill="#f87171" opacity=".45"/><circle cx="77" cy="57" r="4.5" fill="#f87171" opacity=".45"/>'
+   +'<path d="M48 58q12 13 24 0z" fill="#7f1d1d"/><path d="M52 60q8 5 16 0" fill="#fff" opacity=".9"/>'+arm(38,'',56)+arm(82,'r',64)+'</svg>';
+}
+function cheer(txt){var w=['ശരി!','മിടുക്കർ!','കൊള്ളാം!','അഭിനന്ദനങ്ങൾ!'];$('msg').innerHTML='<div class="cheer">'+kid()+'<div><div class="big">'+w[rnd(0,3)]+'</div><div class="tx">'+txt+'</div></div></div>'}
+function retry(txt){var w=['സാരമില്ല, ഇപ്പോൾ തന്നെ ഞാൻ ശരിയാക്കാം!','സാരമില്ല, അടുത്ത തവണ ഞാൻ ശരിയാക്കും!','ഒന്നുകൂടി നോക്കട്ടെ, ഞാൻ ശരിയാക്കാം!'];$('msg').innerHTML='<div class="retry">'+kid(true)+'<div><div class="big">'+w[rnd(0,2)]+'</div><div class="tx">'+txt+'</div></div></div>'}
+function say(c,t){$('msg').innerHTML=t?'<div class="msg '+c+'">'+t+'</div>':''}
+// ----- drag
+var ghost=null,dragging=false,sx=0,sy=0,fromRod=null;
+function colAt(x,y){var e=document.elementFromPoint(x,y);return e&&e.closest?e.closest('.col'):null}
+function hl(c){document.querySelectorAll('.col').forEach(function(x){x.classList.toggle('over',x===c)})}
+document.addEventListener('pointerdown',function(e){
+  var b=e.target.closest&&e.target.closest('.bead');
+  if(!b||mode==='read')return;
+  if(b.getAttribute('data-p')){
+    sx=e.clientX;sy=e.clientY;dragging=false;fromRod=null;
+    var mv=function(ev){
+      if(!dragging&&Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>6){dragging=true;ghost=document.createElement('div');ghost.className='ghost-bead';document.body.appendChild(ghost)}
+      if(dragging){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';hl(colAt(ev.clientX,ev.clientY))}
+    };
+    var up=function(ev){
+      document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+      if(dragging){var c=colAt(ev.clientX,ev.clientY);if(ghost){ghost.remove();ghost=null}hl(null);if(c)add(c.getAttribute('data-k'));dragging=false}
+      else{sel=!sel;drawPile()}
+    };
+    document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+    e.preventDefault();
+  }else{
+    var k=b.getAttribute('data-k');if(solved&&mode==='make')return;
+    if(S[k]>0){S[k]--;say('','');draw()}
+    e.preventDefault();
+  }
+});
+document.addEventListener('click',function(e){
+  if(mode==='read')return;
+  var c=e.target.closest&&e.target.closest('.col');
+  if(c&&sel&&!e.target.closest('.bead')){add(c.getAttribute('data-k'));sel=false;drawPile()}
+});
+// ----- modes
+function setupMake(){S={h:0,t:0,o:0};solved=false;target=newNum();$('tsmall').textContent='ഈ സംഖ്യ അബാക്കസിൽ ഉണ്ടാക്കൂ';$('tnum').textContent=target;say('','');draw()}
+function setupRead(){var d=digits(newNum());S={h:d.h,t:d.t,o:d.o};target=total();solved=false;$('tsmall').textContent='ഈ അബാക്കസിൽ ഏത് സംഖ്യയാണ്?';$('tnum').textContent='???';$('guess').value='';say('','');draw()}
+function setupFree(){S={h:0,t:0,o:0};solved=false;$('tsmall').textContent='നിങ്ങൾ ഉണ്ടാക്കിയ സംഖ്യ';say('','');draw();$('tnum').textContent=0}
+function setMode(m){mode=m;sel=false;
+  Array.prototype.forEach.call(document.querySelectorAll('#modeSeg button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-m')===m?'true':'false')});
+  $('makeUI').hidden=m==='read';$('readUI').hidden=m!=='read';$('nxt').hidden=m==='free';$('chk').hidden=m==='free';
+  $('pile').hidden=m==='read';
+  $('hint').textContent=m==='read'?'കമ്പികളിലെ മുത്തുകൾ എണ്ണി സംഖ്യ എഴുതൂ.':'മുത്ത് വലിച്ച് കമ്പിയിൽ ഇടൂ. മുത്തിൽ തൊട്ടശേഷം കമ്പിയിൽ തൊട്ടാലും മതി. കമ്പിയിലെ മുത്തിൽ തൊട്ടാൽ അത് തിരിച്ചുപോകും.';
+  drawPile();if(m==='make')setupMake();else if(m==='read')setupRead();else setupFree()}
+Array.prototype.forEach.call(document.querySelectorAll('#modeSeg button'),function(b){b.onclick=function(){setMode(b.getAttribute('data-m'))}});
+function good(){sc++;st++;$('sc').textContent=sc;$('st').textContent=st}
+$('chk').onclick=function(){
+  if(solved)return;
+  if(total()===target){solved=true;good();var d=digits(target);cheer(target+' = '+(d.h*100)+' + '+(d.t*10)+' + '+d.o)}
+  else{st=0;$('st').textContent=0;var dd=digits(target),hint='';
+    K.forEach(function(k){if(!hint&&S[k]!==dd[k])hint=(k==='h'?'നൂറുകളുടെ':k==='t'?'പത്തുകളുടെ':'ഒന്നുകളുടെ')+' കമ്പി ഒന്നുകൂടി നോക്കൂ.'});
+    retry('ഇത് '+total()+' ആണ്. '+hint)}
+};
+$('clr').onclick=function(){if(solved)return;S={h:0,t:0,o:0};say('','');draw()};
+$('nxt').onclick=setupMake;
+$('gchk').onclick=function(){var v=$('guess').value;if(v==='')return;
+  if(+v===target){good();$('tnum').textContent=target;var d=digits(target);cheer(d.h+' നൂറ്, '+d.t+' പത്ത്, '+d.o+' ഒന്ന് = '+target)}
+  else{st=0;$('st').textContent=0;retry('ഓരോ കമ്പിയിലെയും മുത്ത് എണ്ണി വില എഴുതിനോക്കൂ.')}};
+$('guess').addEventListener('keydown',function(e){if(e.key==='Enter')$('gchk').click()});
+$('gnxt').onclick=setupRead;
+setMode('make');
+})();
+</script></body></html>
