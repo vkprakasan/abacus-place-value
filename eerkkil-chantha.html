@@ -163,6 +163,9 @@ footer{margin-top:1.4rem;color:var(--muted);font-size:.85rem}
 .topbar h1{white-space:normal}
 .mbox .cnt{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1.1}
 #made b{cursor:pointer;touch-action:manipulation}
+#made .mbox{display:flex;flex-direction:column;align-items:stretch}
+#made .ret{margin-top:auto;min-height:40px;padding:.2rem;font-size:.9rem;background:var(--surface);color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+#made .mbox>div:not(.cnt){margin-bottom:.5rem}
 </style></head><body><div class="wrap">
 <header class="topbar"><a class="back" href="./" aria-label="എല്ലാ പ്രവർത്തനങ്ങൾ"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3L5 9l6 6"/></svg><span>എല്ലാ പ്രവർത്തനങ്ങൾ</span></a><h1>ഈർക്കിൽ ചന്ത</h1><div class="kicker">ക്ലാസ് 3 · യൂണിറ്റ് 3 · ആയിരം... ആയിരം...</div></header>
 <nav class="seg" id="views" aria-label="ഭാഗങ്ങൾ"><a href="#demo">കെട്ടുകൾ ഉണ്ടാക്കാം</a><a href="#play">ടീം കളി</a><a href="#teacher">അധ്യാപകർക്ക്</a></nav>
@@ -194,7 +197,7 @@ footer{margin-top:1.4rem;color:var(--muted);font-size:.85rem}
     <div id="msg" aria-live="polite"></div>
     <div class="dock"><div class="controls"><button id="check" type="button">ശരിയാണോ?</button><button class="ghost" id="clear" type="button">എല്ലാം മാറ്റുക</button><button class="ghost" id="skip" type="button">മറ്റൊരു സംഖ്യ</button><button class="alt" id="another" type="button" hidden>വേറൊരു വഴി (+1)</button><button class="alt" id="nextTurn" type="button" hidden>അടുത്ത ടീം</button></div></div>
   </div>
-  <div class="intro"><h2>ഒരു സംഖ്യ, പല വഴികൾ: ടീം കളി (പ്രവർത്തനം 3)</h2><p class="sub">ക്ലാസ് ടീമുകളായി തിരിയുക. പ്രൊജക്ടറിലോ ഫോണിലോ ഈ പേജ് കാണിച്ച്, ഓരോ ടീമും ഊഴമനുസരിച്ച് ഈർക്കിൽ കൂമ്പാരത്തിൽനിന്ന് ലക്ഷ്യസംഖ്യ ഉണ്ടാക്കട്ടെ: ഈർക്കിൽ ഓരോന്നായി തൊടാം, അല്ലെങ്കിൽ 10 എണ്ണം ഒന്നിച്ച് കെട്ടാം.</p><p class="sub"><b>നിയമം:</b> ഒരു ടീം ലക്ഷ്യസംഖ്യ ശരിയായി ഉണ്ടാക്കിയാൽ 1 പോയിന്റ്. അതേ സംഖ്യ <b>വ്യത്യസ്തമായ മറ്റൊരു വഴിയിൽ</b> ഉണ്ടാക്കിയാൽ ഓരോ പുതിയ വഴിക്കും ഒരു പോയിന്റ് കൂടി. കെട്ടിൽ തൊട്ടാൽ അത് അഴിയും: ഒരു നൂറ് 10 പത്താകും, ഒരു പത്ത് 10 ഒന്നാകും.</p></div>
+  <div class="intro"><h2>ഒരു സംഖ്യ, പല വഴികൾ: ടീം കളി (പ്രവർത്തനം 3)</h2><p class="sub">ക്ലാസ് ടീമുകളായി തിരിയുക. പ്രൊജക്ടറിലോ ഫോണിലോ ഈ പേജ് കാണിച്ച്, ഓരോ ടീമും ഊഴമനുസരിച്ച് ഈർക്കിൽ കൂമ്പാരത്തിൽനിന്ന് ലക്ഷ്യസംഖ്യ ഉണ്ടാക്കട്ടെ: ഈർക്കിൽ ഓരോന്നായി തൊടാം, അല്ലെങ്കിൽ 10 എണ്ണം ഒന്നിച്ച് കെട്ടാം.</p><p class="sub"><b>നിയമം:</b> ഒരു ടീം ലക്ഷ്യസംഖ്യ ശരിയായി ഉണ്ടാക്കിയാൽ 1 പോയിന്റ്. അതേ സംഖ്യ <b>വ്യത്യസ്തമായ മറ്റൊരു വഴിയിൽ</b> ഉണ്ടാക്കിയാൽ ഓരോ പുതിയ വഴിക്കും ഒരു പോയിന്റ് കൂടി. കെട്ടിൽ തൊട്ടാൽ അത് അഴിയും: ഒരു നൂറ് 10 പത്താകും, ഒരു പത്ത് 10 ഒന്നാകും. കൂടുതൽ എടുത്തുപോയാൽ “തിരികെ” ബട്ടൺ അമർത്തി കൂമ്പാരത്തിലേക്ക് മടക്കാം.</p></div>
 </section>
 <section id="teacher">
   <h2>അധ്യാപകർക്ക്</h2>
@@ -318,9 +321,9 @@ function scoreboard(){
   document.getElementById('whoTurn').textContent='ടീം '+(G.turn+1)+'-ന്റെ ഊഴം: ഈർക്കിൽ കെട്ടി ഈ സംഖ്യ ഉണ്ടാക്കൂ';
 }
 function drawGame(anim){
-  var d=[['h','t-h','നൂറ്','big',G.h,'നൂറിന്റെ കെട്ട് അഴിക്കുക'],['t','t-t','പത്തുകൾ','tie',G.t,'പത്തിന്റെ കെട്ട് അഴിക്കുക'],['o','t-o','ഒന്നുകൾ','one',G.o,'ഈർക്കിൽ തിരികെ വയ്ക്കുക']];
+  var d=[['h','t-h','നൂറ്','big',G.h,'നൂറിന്റെ കെട്ട് അഴിക്കുക','100'],['t','t-t','പത്തുകൾ','tie',G.t,'പത്തിന്റെ കെട്ട് അഴിക്കുക','10'],['o','t-o','ഒന്നുകൾ','one',G.o,'ഈർക്കിൽ തിരികെ വയ്ക്കുക','1']];
   gEl.innerHTML=d.map(function(x){var p='';for(var i=0;i<x[4];i++)p+='<b class="'+x[3]+'" role="button" tabindex="0" data-u="'+x[0]+'" aria-label="'+x[5]+'"></b>';
-    return '<div class="mbox '+x[1]+'"><h3>'+x[2]+'</h3><div class="cnt">'+x[4]+'</div><div>'+p+'</div></div>'}).join('');
+    return '<div class="mbox '+x[1]+'"><h3>'+x[2]+'</h3><div class="cnt">'+x[4]+'</div><div>'+p+'</div><button type="button" class="ret" data-r="'+x[0]+'"'+(x[4]?'':' disabled')+' aria-label="'+x[6]+' ഈർക്കിൽ തിരികെ വയ്ക്കുക">− '+x[6]+' തിരികെ</button></div>'}).join('');
   if(anim){var e=gEl.querySelector('[data-u="'+anim+'"]');if(e)bump(e.parentNode.previousSibling)}
   document.getElementById('gtie10').disabled=G.o<10&&gPile.children.length<10;
   document.getElementById('gtie100').hidden=G.t<10;
@@ -341,7 +344,9 @@ function wayText(w){return w[0]+' നൂറ് + '+w[1]+' പത്ത് + '+w[
 gPile.onclick=function(e){if(!gPile.firstChild)return;
   gPile.removeChild(e.target.tagName==='I'?e.target:gPile.lastChild);G.o++;
   if(G.o===10){G.o=0;G.t++;changed('t')}else changed('o')};
-function open1(e){var b=e.target.closest('b[data-u]');if(!b)return;var k=b.getAttribute('data-u');
+function open1(e){var r=e.target.closest('button[data-r]');
+  if(r){var u=r.getAttribute('data-r');if(e.type!=='click'||!G[u])return;G[u]--;fillHeap();changed(u);return}
+  var b=e.target.closest('b[data-u]');if(!b)return;var k=b.getAttribute('data-u');
   if(k==='h'){G.h--;G.t+=10;changed('t')}else if(k==='t'){G.t--;G.o+=10;changed('o')}
   else{G.o--;fillHeap();changed('o')}}
 gEl.addEventListener('click',open1);
