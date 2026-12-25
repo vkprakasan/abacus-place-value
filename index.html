@@ -1,28 +1,98 @@
 <!DOCTYPE html>
-<html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ഗണിതപഠന പ്രവർത്തനങ്ങൾ</title>
 <meta name="description" content="Malayalam maths classroom activities for Class 3 place value: Eerkkil Chantha and the abacus bead game.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;800&family=Noto+Sans+Malayalam:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#fbf8f1;--surface:#fff;--ink:#1d2433;--muted:#5f6779;--line:#e2dccd;--h:#7c3aed;--ok:#0f766e;--display:'Anek Malayalam','Noto Sans Malayalam',sans-serif;--body:'Noto Sans Malayalam','Anek Malayalam',sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#171526;--surface:#201d35;--ink:#f1eefc;--muted:#b3adc9;--line:#37325a;--h:#a78bfa;--ok:#4fd1bd;color-scheme:dark}}
+/* Purple, blue and orange always mean hundreds, tens and ones. Green is for actions. */
+:root{--bg:#e9f3ef;--surface:#fff;--ink:#14302a;--muted:#4f6b64;--line:#cfe0d9;
+--act:#0b7a66;--act-d:#07594a;--on-act:#fff;--sun:#f7c03f;--sun-d:#cf951a;--on-sun:#3a2a00;
+--h:#7c3aed;--hs:#efe8ff;--t:#2563eb;--ts:#e2ecff;--o:#c2500c;--os:#ffecd9;
+--good:#0b6b5a;--goods:#d8f3ea;--no:#a63a0a;--nos:#ffe9d6;--wood:#c08d52;--wood-l:#dcb07a;--wood-d:#8d6233;--shade:#0b3a3018;
+--display:'Anek Malayalam','Noto Sans Malayalam',system-ui,sans-serif;--body:'Noto Sans Malayalam','Anek Malayalam',system-ui,sans-serif;
+--spring:cubic-bezier(.3,1.5,.5,1)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1d1a;--surface:#162b27;--ink:#eaf6f2;--muted:#a2bdb5;--line:#2d4a43;
+--act:#43cdb0;--act-d:#1f8a74;--on-act:#05241d;--sun:#f7c03f;--sun-d:#a8780f;
+--h:#b79dff;--hs:#2d2752;--t:#86b3ff;--ts:#1b3152;--o:#ffa968;--os:#432a1a;
+--good:#7fe6cf;--goods:#17423a;--no:#ffb98a;--nos:#46291a;--wood:#94693a;--wood-l:#b98a55;--wood-d:#5f4122;--shade:#0005;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;padding:1.5rem max(16px,env(safe-area-inset-right)) 3rem max(16px,env(safe-area-inset-left))}
-.wrap{max-width:46rem;margin:0 auto}
-h1{font-family:var(--display);font-size:clamp(1.9rem,6vw,2.6rem);margin:.2rem 0;line-height:1.2}
-.kicker,.sub{color:var(--muted)}
-.list{display:grid;gap:1rem;margin-top:1.4rem}
-a.card{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem}
-a.card:hover,a.card:focus-visible{border-color:var(--h);outline:none}
-.card h2{font-family:var(--display);margin:0 0 .2rem;font-size:1.4rem}
-.card p{margin:.2rem 0 .6rem;color:var(--muted)}
-.go{display:inline-block;background:var(--h);color:#fff;border-radius:10px;padding:.45rem 1rem;font-weight:600}
-.tag{font-size:.85rem;color:var(--ok);font-weight:600}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.65;min-height:100vh;min-height:100svh;
+padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:2rem;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.25;margin:0;text-wrap:balance}
+.topbar{display:flex;align-items:center;gap:.7rem;min-height:48px;margin-bottom:.5rem}
+.topbar h1{font-size:clamp(1.3rem,3.4vw,2rem);font-weight:800}
+.back{display:inline-flex;align-items:center;gap:.4rem;min-width:44px;height:44px;justify-content:center;padding:0 .7rem;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;flex:none}
+.back svg{transition:transform .2s}
+.kicker{color:var(--muted);font-size:.88rem;margin-left:auto;text-align:right}
+.panel{background:var(--surface);border-radius:20px;padding:clamp(.75rem,1.8vw,1.4rem);box-shadow:0 1px 0 var(--line),0 10px 30px -18px var(--shade)}
+button{font:inherit;font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.2;border:0;border-radius:14px;padding:.55rem 1.1rem;min-height:46px;background:var(--act);color:var(--on-act);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;box-shadow:0 4px 0 var(--act-d);transition:transform .1s,box-shadow .1s,filter .15s}
+button.alt{background:var(--sun);color:var(--on-sun);box-shadow:0 4px 0 var(--sun-d)}
+button.ghost{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line),0 4px 0 var(--line)}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--act-d)}
+button.alt:active:not(:disabled){box-shadow:0 1px 0 var(--sun-d)}
+button.ghost:active:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--line),0 1px 0 var(--line)}
+button:disabled{opacity:.4;cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+input{font:inherit;font-size:max(16px,1.1rem);text-align:center;padding:.4rem .5rem;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus{border-color:var(--act)}
+.seg{display:flex;gap:4px;background:var(--bg);border-radius:16px;padding:4px}
+.seg button{flex:1;background:transparent;color:var(--muted);box-shadow:none;border-radius:12px;padding:.35rem .8rem;min-height:44px;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--act);color:var(--on-act)}
+.seg button:active:not(:disabled){transform:none;box-shadow:none}
+.num{font-family:var(--display);font-weight:800;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.num i{display:inline-block;font-style:normal}
+.kidcard{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .9rem;padding:.6rem .9rem;border-radius:18px;font-weight:600}
+.kidcard>svg{width:84px;height:98px;flex:none}
+.kidcard>.body{flex:1;min-width:0}
+.kidcard .big{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1.2}
+.kidcard.ok{background:var(--goods);color:var(--good)}
+.kidcard.no{background:var(--nos);color:var(--no)}
+.msg.info{background:var(--ts);color:var(--t);border-radius:16px;padding:.7rem 1rem;font-weight:600}
+.arm{animation:clapL .42s ease-in-out infinite alternate}.arm.r{animation-name:clapR}
+@keyframes clapL{from{transform:rotate(-55deg)}to{transform:rotate(0)}}
+@keyframes clapR{from{transform:rotate(55deg)}to{transform:rotate(0)}}
+.scr{transform-origin:60px 100px;animation:scr .7s ease-in-out infinite alternate}.scr.r{animation-direction:alternate-reverse}
+@keyframes scr{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(2px)}}
+.wave{transform-origin:82px 98px;animation:wave .5s ease-in-out 5 alternate}
+@keyframes wave{from{transform:rotate(-8deg)}to{transform:rotate(16deg)}}
+.spark{transform-box:fill-box;transform-origin:center;animation:tw .6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.bit{position:fixed;z-index:60;pointer-events:none;left:0;top:0;width:10px;height:14px;border-radius:3px}
+@media (hover:hover){button:hover:not(:disabled){filter:brightness(1.06)}.back:hover svg{transform:translateX(-3px)}}
+.topbar h1{white-space:nowrap}
+@media (max-width:1000px){.kicker{display:none}}
+@media (max-width:699px),(max-height:520px){.back span{display:none}.topbar{min-height:44px;margin-bottom:.4rem}}
+@media (max-width:699px){.kidcard{padding:.4rem .7rem;font-size:.92rem;line-height:1.45}.kidcard>svg{width:58px;height:68px}.kidcard .big{font-size:1.08rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.wrap{max-width:1080px;padding-top:clamp(1rem,5vh,3.5rem)}
+h1{font-size:clamp(2rem,6vw,3.6rem);font-weight:800;line-height:1.15}
+.lede{color:var(--muted);font-size:1.08rem;max-width:58ch;margin:.6rem 0 0}
+.where{color:var(--muted);font-weight:600}
+.list{display:grid;gap:1.1rem;margin-top:clamp(1.3rem,4vh,2.4rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--surface);border-radius:24px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 14px 34px -22px var(--shade);transition:transform .25s var(--spring);animation:up .5s ease-out backwards}
+.card:nth-child(2){animation-delay:.12s}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+.pic{height:clamp(150px,24vh,230px);display:grid;place-items:center}
+.pic svg{height:86%;width:90%}
+.card:nth-child(1) .pic{background:var(--os)}.card:nth-child(2) .pic{background:var(--hs)}
+.txt{padding:1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.card h2{font-size:1.7rem;font-weight:800}
+.card p{margin:.3rem 0 1rem;color:var(--muted)}
+.tag{font-weight:700;color:var(--act);font-size:.95rem}
+.go{margin-top:auto;display:inline-block;font-family:var(--display);font-weight:700;font-size:1.1rem;background:var(--act);color:var(--on-act);border-radius:14px;padding:.55rem 1.4rem;box-shadow:0 4px 0 var(--act-d)}
+.card:active{transform:scale(.985)}
+.in{animation:fall .6s cubic-bezier(.4,1.5,.6,1) backwards;animation-delay:calc(.35s + var(--n)*.09s)}
+@keyframes fall{from{transform:translateY(-70px);opacity:0}}
+@media (hover:hover){.card:hover{transform:translateY(-5px)}}
 </style></head><body><div class="wrap">
-<div class="kicker">ക്ലാസ് 3 · യൂണിറ്റ് 3 · ആയിരം... ആയിരം...</div>
+<div class="where">ക്ലാസ് 3 · യൂണിറ്റ് 3 · ആയിരം... ആയിരം...</div>
 <h1>ഗണിതപഠന പ്രവർത്തനങ്ങൾ</h1>
-<p class="sub">സ്ഥാനവില പഠിക്കാനുള്ള കളികൾ. ഓരോ പ്രവർത്തനത്തിനും സ്വന്തം പേജ് ഉണ്ട്; ഫോണിലോ പ്രൊജക്ടറിലോ തുറക്കാം.</p>
-<div class="list">
-<a class="card" href="eerkkil-chantha.html"><div class="tag">പ്രവർത്തനം 1</div><h2>ഈർക്കിൽ ചന്ത</h2><p>നൂറുകളും പത്തുകളും ഒന്നുകളുമായി സംഖ്യകളെ പൊളിച്ചും പണിതും പഠിക്കാം. ചന്തയിൽ വാങ്ങുന്ന പ്രവർത്തനവും ടീം കളിയും.</p><span class="go">തുറക്കാം</span></a>
-<a class="card" href="abacus.html"><div class="tag">പ്രവർത്തനം 5</div><h2>അബാക്കസ് മുത്തുകൾ</h2><p>100, 10, 1 കമ്പികളിൽ മുത്തുകൾ വലിച്ചിട്ട് സംഖ്യ ഉണ്ടാക്കാം, അബാക്കസ് നോക്കി സംഖ്യ വായിക്കാം.</p><span class="go">തുറക്കാം</span></a>
-</div></div></body></html>
+<p class="lede">സ്ഥാനവില പഠിക്കാനുള്ള കളികൾ. ഓരോ പ്രവർത്തനത്തിനും സ്വന്തം പേജ് ഉണ്ട്; ഫോണിലോ പ്രൊജക്ടറിലോ തുറക്കാം.</p>
+<main class="list">
+<a class="card" href="eerkkil-chantha.html"><div class="pic"><svg viewBox="0 0 325 140" aria-hidden="true"><g class="in" style="--n:0"><line x1="14.0" y1="18" x2="14.0" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="18.6" y1="20" x2="18.6" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="23.2" y1="22" x2="23.2" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="27.8" y1="18" x2="27.8" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="32.4" y1="20" x2="32.4" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="37.0" y1="22" x2="37.0" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="41.6" y1="18" x2="41.6" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="46.2" y1="20" x2="46.2" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="50.8" y1="22" x2="50.8" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="55.4" y1="18" x2="55.4" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="60.0" y1="20" x2="60.0" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="64.6" y1="22" x2="64.6" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="69.2" y1="18" x2="69.2" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="73.8" y1="20" x2="73.8" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="78.4" y1="22" x2="78.4" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="83.0" y1="18" x2="83.0" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="87.6" y1="20" x2="87.6" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="92.2" y1="22" x2="92.2" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="96.8" y1="18" x2="96.8" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="101.4" y1="20" x2="101.4" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><rect x="9" y="62" width="97.4" height="12" rx="6" fill="#c0392b"/></g><g class="in" style="--n:1"><line x1="136.0" y1="18" x2="136.0" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="140.7" y1="20" x2="140.7" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="145.3" y1="22" x2="145.3" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="150.0" y1="18" x2="150.0" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="154.7" y1="20" x2="154.7" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="159.3" y1="22" x2="159.3" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="164.0" y1="18" x2="164.0" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="168.7" y1="20" x2="168.7" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="173.3" y1="22" x2="173.3" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><rect x="131" y="62" width="47.3" height="12" rx="6" fill="#c0392b"/></g><g class="in" style="--n:2"><line x1="200.0" y1="18" x2="200.0" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="204.7" y1="20" x2="204.7" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="209.3" y1="22" x2="209.3" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="214.0" y1="18" x2="214.0" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="218.7" y1="20" x2="218.7" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="223.3" y1="22" x2="223.3" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="228.0" y1="18" x2="228.0" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><line x1="232.7" y1="20" x2="232.7" y2="119" stroke="#dcae68" stroke-width="4.2" stroke-linecap="round"/><line x1="237.3" y1="22" x2="237.3" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/><rect x="195" y="62" width="47.3" height="12" rx="6" fill="#c0392b"/></g><g class="in" style="--n:3"><line x1="270.0" y1="18" x2="270.0" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/></g><g class="in" style="--n:4"><line x1="288.0" y1="18" x2="288.0" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/></g><g class="in" style="--n:5"><line x1="306.0" y1="18" x2="306.0" y2="122" stroke="#b9853f" stroke-width="4.2" stroke-linecap="round"/></g></svg></div><div class="txt"><div class="tag">പ്രവർത്തനം 1</div><h2>ഈർക്കിൽ ചന്ത</h2><p>നൂറുകളും പത്തുകളും ഒന്നുകളുമായി സംഖ്യകളെ പൊളിച്ചും പണിതും പഠിക്കാം. ചന്തയിൽ വാങ്ങുന്ന പ്രവർത്തനവും ടീം കളിയും.</p><span class="go">തുറക്കാം</span></div></a>
+<a class="card" href="abacus.html"><div class="pic"><svg viewBox="0 0 260 150" aria-hidden="true"><rect x="52" y="8" width="6" height="116" rx="3" fill="#a9a9b4"/><rect x="127" y="8" width="6" height="116" rx="3" fill="#a9a9b4"/><rect x="202" y="8" width="6" height="116" rx="3" fill="#a9a9b4"/><g class="in" style="--n:0"><ellipse cx="55" cy="114" rx="29" ry="10" fill="#7c3aed"/><ellipse cx="46" cy="110" rx="9" ry="3" fill="#fff" opacity=".45"/></g><g class="in" style="--n:1"><ellipse cx="130" cy="114" rx="29" ry="10" fill="#2563eb"/><ellipse cx="121" cy="110" rx="9" ry="3" fill="#fff" opacity=".45"/></g><g class="in" style="--n:2"><ellipse cx="130" cy="93" rx="29" ry="10" fill="#2563eb"/><ellipse cx="121" cy="89" rx="9" ry="3" fill="#fff" opacity=".45"/></g><g class="in" style="--n:3"><ellipse cx="205" cy="114" rx="29" ry="10" fill="#e0691a"/><ellipse cx="196" cy="110" rx="9" ry="3" fill="#fff" opacity=".45"/></g><g class="in" style="--n:4"><ellipse cx="205" cy="93" rx="29" ry="10" fill="#e0691a"/><ellipse cx="196" cy="89" rx="9" ry="3" fill="#fff" opacity=".45"/></g><g class="in" style="--n:5"><ellipse cx="205" cy="72" rx="29" ry="10" fill="#e0691a"/><ellipse cx="196" cy="68" rx="9" ry="3" fill="#fff" opacity=".45"/></g><g class="in" style="--n:6"><ellipse cx="205" cy="51" rx="29" ry="10" fill="#e0691a"/><ellipse cx="196" cy="47" rx="9" ry="3" fill="#fff" opacity=".45"/></g><g class="in" style="--n:7"><ellipse cx="205" cy="30" rx="29" ry="10" fill="#e0691a"/><ellipse cx="196" cy="26" rx="9" ry="3" fill="#fff" opacity=".45"/></g><rect x="8" y="124" width="244" height="18" rx="6" fill="#c08d52"/><rect x="8" y="124" width="244" height="5" rx="2.5" fill="#dcb07a"/></svg></div><div class="txt"><div class="tag">പ്രവർത്തനം 5</div><h2>അബാക്കസ് മുത്തുകൾ</h2><p>100, 10, 1 കമ്പികളിൽ മുത്തുകൾ വലിച്ചിട്ട് സംഖ്യ ഉണ്ടാക്കാം, അബാക്കസ് നോക്കി സംഖ്യ വായിക്കാം.</p><span class="go">തുറക്കാം</span></div></a>
+</main></div></body></html>

@@ -1,169 +1,184 @@
 <!DOCTYPE html>
 <html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ഈർക്കിൽ ചന്ത</title>
-<meta name="claude:search" content="Malayalam classroom game for Class 3 place value. Activity 1 is a shop where a random number of sticks is bundled into hundreds, tens and ones, then said, drawn and written; activity 2 is a team game on a shared screen where groups build random three-digit numbers. Includes teacher notes. Place value game, base-ten blocks, math manipulatives.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@500;700;800&family=Noto+Sans+Malayalam:wght@400;500;700&display=swap">
+<meta name="description" content="Malayalam classroom game for Class 3 place value. A shop where sticks are bundled into hundreds, tens and ones, then a team game to build random numbers.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap">
 <style>
-:root{
-  /* layout: one narrow reading column; a demo stage, then a team game board, then teacher notes */
-  --bg:#faf8ff;--surface:#ffffff;--ink:#241d3b;--muted:#6a6285;--line:#e4def5;
-  --hun:#7c3aed;--hun-soft:#ece4ff;--ten:#2563eb;--ten-soft:#e0ebff;--one:#c2570c;--one-soft:#ffeedb;
-  --good:#0f766e;--good-soft:#dff4f0;--bad:#b42318;--bad-soft:#fde8e6;
-  --display:'Anek Malayalam','Noto Sans Malayalam',system-ui,sans-serif;--body:'Noto Sans Malayalam','Anek Malayalam',system-ui,sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#15112a;--surface:#1f1a3a;--ink:#f1eeff;--muted:#a9a1c9;--line:#3a3361;
-  --hun:#a78bfa;--hun-soft:#2f2558;--ten:#7aa7ff;--ten-soft:#1f2e58;--one:#ffa25a;--one-soft:#43291a;
-  --good:#4fd1c0;--good-soft:#173a38;--bad:#ff8a80;--bad-soft:#4a2220;color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#15112a;--surface:#1f1a3a;--ink:#f1eeff;--muted:#a9a1c9;--line:#3a3361;
-  --hun:#a78bfa;--hun-soft:#2f2558;--ten:#7aa7ff;--ten-soft:#1f2e58;--one:#ffa25a;--one-soft:#43291a;
-  --good:#4fd1c0;--good-soft:#173a38;--bad:#ff8a80;--bad-soft:#4a2220;color-scheme:dark}
+/* Purple, blue and orange always mean hundreds, tens and ones. Green is for actions. */
+:root{--bg:#e9f3ef;--surface:#fff;--ink:#14302a;--muted:#4f6b64;--line:#cfe0d9;
+--act:#0b7a66;--act-d:#07594a;--on-act:#fff;--sun:#f7c03f;--sun-d:#cf951a;--on-sun:#3a2a00;
+--h:#7c3aed;--hs:#efe8ff;--t:#2563eb;--ts:#e2ecff;--o:#c2500c;--os:#ffecd9;
+--good:#0b6b5a;--goods:#d8f3ea;--no:#a63a0a;--nos:#ffe9d6;--wood:#c08d52;--wood-l:#dcb07a;--wood-d:#8d6233;--shade:#0b3a3018;
+--display:'Anek Malayalam','Noto Sans Malayalam',system-ui,sans-serif;--body:'Noto Sans Malayalam','Anek Malayalam',system-ui,sans-serif;
+--spring:cubic-bezier(.3,1.5,.5,1)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1d1a;--surface:#162b27;--ink:#eaf6f2;--muted:#a2bdb5;--line:#2d4a43;
+--act:#43cdb0;--act-d:#1f8a74;--on-act:#05241d;--sun:#f7c03f;--sun-d:#a8780f;
+--h:#b79dff;--hs:#2d2752;--t:#86b3ff;--ts:#1b3152;--o:#ffa968;--os:#432a1a;
+--good:#7fe6cf;--goods:#17423a;--no:#ffb98a;--nos:#46291a;--wood:#94693a;--wood-l:#b98a55;--wood-d:#5f4122;--shade:#0005;color-scheme:dark}}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;
-  padding-block:0 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:860px;margin:0 auto}
-h1,h2,h3{font-family:var(--display);line-height:1.3;text-wrap:balance;margin:0}
-header.top{padding-block:2rem 1rem}
-.eyebrow{font-size:.8rem;letter-spacing:.06em;color:var(--hun);font-weight:700}
-h1{font-size:clamp(2rem,6vw,3rem);font-weight:800;margin-top:.25rem}
-.lede{color:var(--muted);max-width:60ch;margin:.5rem 0 0}
-nav.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.25rem}
-nav.tabs a{padding:.45rem .95rem;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;background:var(--surface)}
-nav.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--ten);outline-offset:2px}
-section{margin-top:2.5rem}
-section>h2{font-size:1.6rem;font-weight:800}
-section>p.sub{color:var(--muted);margin:.25rem 0 1rem}
-.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:1.1rem}
-.trays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
-.tray{border-radius:12px;padding:.7rem .6rem .8rem;min-height:11.5rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
-.tray h3{font-size:1rem}
-.tray .count{font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1}
-.tray .val{font-size:.85rem;color:var(--muted)}
-.t-h{background:var(--hun-soft);color:var(--hun)}.t-t{background:var(--ten-soft);color:var(--ten)}.t-o{background:var(--one-soft);color:var(--one)}
-.pile{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:flex-start;min-height:4.4rem}
-.b100{width:34px;height:34px;border:2px solid var(--hun);background:repeating-linear-gradient(0deg,transparent 0 2.6px,var(--hun-soft) 2.6px 3.4px),var(--surface);border-radius:4px}
-.b10{width:11px;height:34px;border:2px solid var(--ten);background:repeating-linear-gradient(0deg,transparent 0 2.6px,var(--ten-soft) 2.6px 3.4px),var(--surface);border-radius:3px}
-.b1{width:9px;height:9px;border-radius:50%;background:var(--one);margin:3px}
-.pile .pop{animation:pop .35s ease-out}
-@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.pile .pop{animation:none}}
-.say{margin-top:.8rem;border-radius:12px;padding:.8rem 1rem;background:var(--bg);border:1.5px dashed var(--line);min-height:3.6rem}
-.stage-label{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.04em;padding:.15rem .6rem;border-radius:999px;background:var(--hun);color:var(--bg);margin-bottom:.35rem}
-.eq{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,5vw,2rem);color:var(--hun)}
-.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem;align-items:center}
-button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:.55rem 1.1rem;cursor:pointer;background:var(--hun);color:var(--bg)}
-button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-button.alt{background:var(--good);color:var(--bg)}
-button:disabled{opacity:.45;cursor:default}
-.dots{display:flex;gap:6px;margin-left:auto}
-.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--hun)}
-.note{margin-top:.8rem;font-size:.95rem;color:var(--muted)}
-.note b{color:var(--ink)}
-/* game */
-.setup{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1rem}
-.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border-radius:0;background:var(--surface);color:var(--ink);padding:.4rem .9rem}
-.seg button[aria-pressed="true"]{background:var(--hun);color:var(--bg)}
-.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem;margin-bottom:1rem}
-.team{border:1.5px solid var(--line);border-radius:12px;padding:.5rem .8rem;background:var(--surface)}
-.team.on{border-color:var(--hun);background:var(--hun-soft)}
-.team b{display:block;font-size:.85rem}.team span{font-family:var(--display);font-size:1.7rem;font-weight:800;line-height:1.1}
-.target{text-align:center;margin:.2rem 0 1rem}
-.target small{display:block;color:var(--muted)}
-.target .num{font-family:var(--display);font-weight:800;font-size:clamp(3rem,14vw,5rem);line-height:1.05;letter-spacing:.02em}
-.adj{display:flex;gap:.4rem;margin-top:auto}
-.adj button{width:2.6rem;height:2.6rem;padding:0;font-size:1.4rem;border-radius:50%;background:var(--surface);color:var(--ink);border:1.5px solid currentColor}
-.t-h .adj button{color:var(--hun)}.t-t .adj button{color:var(--ten)}.t-o .adj button{color:var(--one)}
-.now{text-align:center;margin-top:.9rem;font-size:1.05rem}
-.now b{font-family:var(--display);font-size:1.5rem}
-.msg{margin-top:.8rem;border-radius:12px;padding:.7rem 1rem;font-weight:500}
-.msg.ok{background:var(--good-soft);color:var(--good)}.msg.no{background:var(--bad-soft);color:var(--bad)}.msg.info{background:var(--ten-soft);color:var(--ten)}
-.ways{margin:.5rem 0 0;padding-left:1.2rem;color:var(--ink)}
-.act{margin-top:.8rem}
-.opts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
-.opts button{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);min-width:4.5rem;font-size:1.1rem}
-.fill{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-family:var(--display);font-weight:700;font-size:1.25rem;margin-top:.5rem}
-.fill input{width:5.2rem;font:inherit;padding:.35rem .5rem;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:center}
-.fill input:focus-visible{outline:3px solid var(--ten);outline-offset:1px}
-.order{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.9rem}
-.order input{width:6.5rem;font:inherit;padding:.4rem .6rem;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-.spacer{flex:1}
-/* teacher */
-.steps{counter-reset:s;display:grid;gap:.7rem;padding:0;margin:0;list-style:none}
-.steps li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:.7rem}
-.steps li::before{content:counter(s);width:2rem;height:2rem;border-radius:50%;background:var(--hun-soft);color:var(--hun);display:grid;place-items:center;font-family:var(--display);font-weight:800}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}
-.two .panel h3{font-size:1.05rem;margin-bottom:.3rem}
-.two ul{margin:0;padding-left:1.1rem}
-footer{margin-top:2.5rem;color:var(--muted);font-size:.85rem}
-@media (max-width:420px){.tray{padding:.5rem .3rem}.b100{width:28px;height:28px}.b10{height:28px}}
-</style>
-</head><body>
-<div class="wrap"><div style="max-width:46rem;margin:0 auto .4rem"><a href="./" style="font-size:.9rem;color:#6d5bd0;text-decoration:none">← എല്ലാ പ്രവർത്തനങ്ങൾ</a></div>
-<header class="top">
-  <div class="eyebrow">ക്ലാസ് 3 · യൂണിറ്റ് 3 · ആയിരം... ആയിരം...</div>
-  <h1>ഈർക്കിൽ ചന്ത</h1>
-  <p class="lede">നൂറുകളും പത്തുകളും ഒന്നുകളുമായി സംഖ്യകളെ പൊളിച്ചും പണിതും പഠിക്കാനുള്ള രണ്ട് പ്രവർത്തനങ്ങൾ. ആദ്യം ചന്തയിൽ വാങ്ങി ഓരോ ഘട്ടവും ചെയ്തുനോക്കാം; പിന്നെ ടീമുകളായി കളിക്കാം. സംഖ്യകൾ തനിയെ മാറിമാറി വരും.</p>
-  <nav class="tabs" aria-label="ഭാഗങ്ങൾ"><a href="#demo">1 · ചന്തയിൽ വാങ്ങാം</a><a href="#play">2 · ടീം കളി</a><a href="#teacher">അധ്യാപകർക്ക്</a></nav>
-</header>
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.65;min-height:100vh;min-height:100svh;
+padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:2rem;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.25;margin:0;text-wrap:balance}
+.topbar{display:flex;align-items:center;gap:.7rem;min-height:48px;margin-bottom:.5rem}
+.topbar h1{font-size:clamp(1.3rem,3.4vw,2rem);font-weight:800}
+.back{display:inline-flex;align-items:center;gap:.4rem;min-width:44px;height:44px;justify-content:center;padding:0 .7rem;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;flex:none}
+.back svg{transition:transform .2s}
+.kicker{color:var(--muted);font-size:.88rem;margin-left:auto;text-align:right}
+.panel{background:var(--surface);border-radius:20px;padding:clamp(.75rem,1.8vw,1.4rem);box-shadow:0 1px 0 var(--line),0 10px 30px -18px var(--shade)}
+button{font:inherit;font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.2;border:0;border-radius:14px;padding:.55rem 1.1rem;min-height:46px;background:var(--act);color:var(--on-act);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;box-shadow:0 4px 0 var(--act-d);transition:transform .1s,box-shadow .1s,filter .15s}
+button.alt{background:var(--sun);color:var(--on-sun);box-shadow:0 4px 0 var(--sun-d)}
+button.ghost{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line),0 4px 0 var(--line)}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--act-d)}
+button.alt:active:not(:disabled){box-shadow:0 1px 0 var(--sun-d)}
+button.ghost:active:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--line),0 1px 0 var(--line)}
+button:disabled{opacity:.4;cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+input{font:inherit;font-size:max(16px,1.1rem);text-align:center;padding:.4rem .5rem;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus{border-color:var(--act)}
+.seg{display:flex;gap:4px;background:var(--bg);border-radius:16px;padding:4px}
+.seg button{flex:1;background:transparent;color:var(--muted);box-shadow:none;border-radius:12px;padding:.35rem .8rem;min-height:44px;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--act);color:var(--on-act)}
+.seg button:active:not(:disabled){transform:none;box-shadow:none}
+.num{font-family:var(--display);font-weight:800;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.num i{display:inline-block;font-style:normal}
+.kidcard{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .9rem;padding:.6rem .9rem;border-radius:18px;font-weight:600}
+.kidcard>svg{width:84px;height:98px;flex:none}
+.kidcard>.body{flex:1;min-width:0}
+.kidcard .big{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1.2}
+.kidcard.ok{background:var(--goods);color:var(--good)}
+.kidcard.no{background:var(--nos);color:var(--no)}
+.msg.info{background:var(--ts);color:var(--t);border-radius:16px;padding:.7rem 1rem;font-weight:600}
+.arm{animation:clapL .42s ease-in-out infinite alternate}.arm.r{animation-name:clapR}
+@keyframes clapL{from{transform:rotate(-55deg)}to{transform:rotate(0)}}
+@keyframes clapR{from{transform:rotate(55deg)}to{transform:rotate(0)}}
+.scr{transform-origin:60px 100px;animation:scr .7s ease-in-out infinite alternate}.scr.r{animation-direction:alternate-reverse}
+@keyframes scr{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(2px)}}
+.wave{transform-origin:82px 98px;animation:wave .5s ease-in-out 5 alternate}
+@keyframes wave{from{transform:rotate(-8deg)}to{transform:rotate(16deg)}}
+.spark{transform-box:fill-box;transform-origin:center;animation:tw .6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.bit{position:fixed;z-index:60;pointer-events:none;left:0;top:0;width:10px;height:14px;border-radius:3px}
+@media (hover:hover){button:hover:not(:disabled){filter:brightness(1.06)}.back:hover svg{transform:translateX(-3px)}}
+.topbar h1{white-space:nowrap}
+@media (max-width:1000px){.kicker{display:none}}
+@media (max-width:699px),(max-height:520px){.back span{display:none}.topbar{min-height:44px;margin-bottom:.4rem}}
+@media (max-width:699px){.kidcard{padding:.4rem .7rem;font-size:.92rem;line-height:1.45}.kidcard>svg{width:58px;height:68px}.kidcard .big{font-size:1.08rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+nav.seg{background:var(--surface);margin-bottom:.7rem}
+nav.seg a{flex:1;display:grid;place-items:center;text-align:center;min-height:46px;padding:.2rem .4rem;border-radius:12px;color:var(--muted);text-decoration:none;font-family:var(--display);font-weight:700;line-height:1.2;transition:background .2s,color .2s}
+nav.seg a[aria-current]{background:var(--act);color:var(--on-act)}
+.sub{color:var(--muted);margin:.2rem 0 0;max-width:75ch;font-size:.95rem}
+.intro{margin-top:.9rem}.intro h2{font-size:1.2rem}
+.stage{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+.order{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.order .seg{flex:none}.order .seg button{white-space:nowrap}.order .grow{flex:1}
+.own{display:flex;gap:.5rem;align-items:center}.own label{font-size:.9rem;color:var(--muted)}.own input{width:5.6rem}
+.target{text-align:center}.target small{display:block;color:var(--muted);font-size:.9rem;line-height:1.4}
+.target .num{font-size:clamp(3.2rem,10vmin,7rem)}
+.trays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;-webkit-user-select:none;user-select:none}
+.tray{--ps:32px;border-radius:18px;padding:.5rem .3rem .6rem;display:flex;flex-direction:column;align-items:center;gap:.25rem;min-height:clamp(170px,27vh,420px)}
+.tray h3{font-size:1.05rem}
+.tray .count{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vmin,3.4rem);line-height:1.05;font-variant-numeric:tabular-nums}
+.tray .val{font-weight:600;font-size:.95rem;margin-top:auto;font-variant-numeric:tabular-nums}
+.t-h{background:var(--hs);color:var(--h)}.t-t{background:var(--ts);color:var(--t)}.t-o{background:var(--os);color:var(--o)}
+.pile{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:center;flex:1}
+.pile span{flex:none;background-color:currentColor;border-radius:4px}
+.b100{width:var(--ps);height:var(--ps);background-image:repeating-linear-gradient(0deg,#0000 0 calc(10% - 1px),#fff9 calc(10% - 1px) 10%),repeating-linear-gradient(90deg,#0000 0 calc(10% - 1px),#fff9 calc(10% - 1px) 10%)}
+.b10{width:calc(var(--ps)*.3);height:var(--ps);background-image:repeating-linear-gradient(0deg,#0000 0 calc(10% - 1px),#fff9 calc(10% - 1px) 10%)}
+.pile .b1{width:calc(var(--ps)*.34);height:calc(var(--ps)*.34);border-radius:50%;margin:2px}
+.dense{--ps:21px}.dense .pile{gap:3px}.dense .pile .b1{margin:0}
+.pile .pop{animation:pop .45s var(--spring) backwards;animation-delay:calc(var(--n)*90ms)}
+@keyframes pop{from{transform:translateY(-46px) scale(.5) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+.say{display:flex;align-items:center;gap:.7rem}
+.who svg{width:62px;height:72px;display:block}
+.bubble{flex:1;position:relative;background:var(--bg);border-radius:18px;padding:.6rem .9rem;font-size:1.05rem;min-height:4.6rem;transform-origin:left center}
+.bubble::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid #0000;border-left:0;border-right-color:var(--bg)}
+.stage-label{display:inline-block;font-size:.8rem;font-weight:700;line-height:1.4;padding:.1rem .6rem;border-radius:99px;background:var(--sun);color:var(--on-sun);margin-bottom:.2rem}
+.opts{display:flex;gap:.6rem}.opts button{flex:1;max-width:9rem;font-size:1.4rem;min-height:54px;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line),0 4px 0 var(--line)}
+.fill{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-family:var(--display);font-weight:800;font-size:1.35rem}
+.fill input{width:4.9rem;font-weight:700}
+#fh{border-color:var(--h)}#ft{border-color:var(--t)}#fo{border-color:var(--o)}
+.act:empty,#qfb:empty,#ffb:empty,#msg:empty{display:none}
+#qfb,#ffb{margin-top:.7rem}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.act .controls{margin-top:.6rem}
+.dots{display:flex;gap:5px;flex-basis:100%}
+.dots i{flex:1;height:7px;border-radius:9px;background:var(--line);position:relative;overflow:hidden}
+.dots i::after{content:"";position:absolute;inset:0;background:var(--act);border-radius:9px;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.dots i.on::after,.dots i.past::after{transform:none}
+.dots.auto i.on::after{animation:run 3s linear}
+@keyframes run{from{transform:scaleX(0)}}
+.note{font-size:.97rem;color:var(--muted);margin:0}.note b{color:var(--ink)}
+.setup{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.setup .seg button{min-width:46px}
+.score{display:flex;gap:.45rem}
+.team{flex:1;min-width:0;border-radius:14px;padding:.3rem .6rem;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:.3rem;transition:transform .25s var(--spring)}
+.team b{font-size:.85rem;line-height:1.2}.team span{font-family:var(--display);font-size:1.7rem;font-weight:800;line-height:1.1}
+.team.on{background:var(--sun);color:var(--on-sun);transform:translateY(-2px)}
+.adj{display:flex;gap:.4rem;margin-top:.2rem}
+.adj button{width:46px;height:46px;padding:0;font-size:1.7rem;border-radius:50%;background:var(--surface);color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.adj button:active:not(:disabled){transform:scale(.88);box-shadow:inset 0 0 0 2px currentColor}
+.now{text-align:center;font-size:1.05rem;line-height:1.3}.now b{font-family:var(--display);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.ways{margin:.3rem 0 0;padding-left:1.4rem;font-weight:400;color:var(--ink)}
+.kidcard>div:last-child:not(.body){flex-basis:100%}
+.dock{position:sticky;bottom:0;z-index:5;background:var(--surface);padding:.4rem 0 max(.5rem,env(safe-area-inset-bottom,0px))}
+.dock .controls button{flex:1 1 auto;padding-inline:.6rem}
+#teacher .sub{margin-bottom:.8rem}#teacher h2{font-size:1.5rem}
+.steps{counter-reset:s;display:grid;gap:.8rem;padding:0;margin:0;list-style:none;max-width:75ch}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem}
+.steps li::before{content:counter(s);width:2.2rem;height:2.2rem;border-radius:50%;background:var(--sun);color:var(--on-sun);display:grid;place-items:center;font-family:var(--display);font-weight:800}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin-top:.8rem}
+.two h3{font-size:1.15rem;margin-bottom:.3rem}.two ul{margin:0;padding-left:1.1rem}
+footer{margin-top:1.4rem;color:var(--muted);font-size:.85rem}
+@media (max-width:699px){.order,.stage{gap:.5rem}.order .grow{display:none}.order>button{flex:1;padding-inline:.4rem;white-space:nowrap;font-size:.95rem}.order .seg button{padding-inline:.55rem;font-size:.95rem}.own{flex-basis:100%}.own label{flex:1}.dock .controls button{font-size:clamp(.76rem,3.45vw,1.05rem);white-space:nowrap;padding-inline:.25rem}.setup{gap:.4rem;flex-wrap:nowrap}.setup .seg button{min-width:38px;padding-inline:.3rem}.setup>button{flex:1;white-space:nowrap;padding-inline:.4rem;font-size:.95rem}.trays{gap:.4rem}.bubble{font-size:1rem}}
+@media (max-width:374px){.adj button{width:40px;height:40px}}
+@media (min-width:700px){.tray{--ps:46px;padding:.8rem .6rem}.dense{--ps:32px}.dock{position:static;padding:0}.dock .controls button{flex:0 1 auto;padding-inline:1.2rem}.who svg{width:86px;height:100px}.adj{gap:.8rem}.adj button{width:52px;height:52px}nav.seg a{font-size:1.1rem}.team{padding:.4rem 1rem}}
+/* PC and tablet held sideways: the talk on the left, the sticks on the right */
+@media (min-width:900px),(orientation:landscape) and (max-height:520px){
+.stage{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(1rem,2.5vw,2.2rem);align-items:start}
+.stage>.order,.stage>.setup{grid-column:1/-1}
+.stage>*{grid-column:1}
+.stage>.trays{grid-column:2;grid-row:2/span 7;align-self:stretch}
+.stage>.trays .tray{min-height:clamp(200px,calc(100vh - 270px),620px)}
+.stage{grid-template-rows:auto auto auto auto auto auto auto 1fr}
+.target .num{font-size:clamp(3.2rem,14vh,8rem)}}
+@media (min-width:900px) and (min-height:640px){.tray{--ps:clamp(46px,7.5vh,72px)}.dense{--ps:clamp(32px,4.6vh,46px)}}
+@media (orientation:landscape) and (max-height:520px){.tray{--ps:26px}.dense{--ps:18px}.dock{position:static;padding:0}.adj button{width:42px;height:42px}}
+</style></head><body><div class="wrap">
+<header class="topbar"><a class="back" href="./" aria-label="എല്ലാ പ്രവർത്തനങ്ങൾ"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3L5 9l6 6"/></svg><span>എല്ലാ പ്രവർത്തനങ്ങൾ</span></a><h1>ഈർക്കിൽ ചന്ത</h1><div class="kicker">ക്ലാസ് 3 · യൂണിറ്റ് 3 · ആയിരം... ആയിരം...</div></header>
+<nav class="seg" id="views" aria-label="ഭാഗങ്ങൾ"><a href="#demo">1 · ചന്തയിൽ വാങ്ങാം</a><a href="#play">2 · ടീം കളി</a><a href="#teacher">അധ്യാപകർക്ക്</a></nav>
+<main>
 <section id="demo">
-  <h2>പ്രവർത്തനം 1 · ചന്തയിൽ വാങ്ങാം</h2>
-  <p class="sub">ഉപഭോക്താവിന് കുറേ ഈർക്കിൽ വേണം. കെട്ടുകൾ എടുക്കുക, പറയുക, ചോദ്യത്തിന് ഉത്തരം തിരഞ്ഞെടുക്കുക, വരയ്ക്കുക, എഴുതുക. ഓരോ തവണയും പുതിയ സംഖ്യ തനിയെ വരും.</p>
-  <div class="panel">
+  <div class="panel stage">
     <div class="order">
-      <div class="seg" role="group" aria-label="അക്കങ്ങളുടെ എണ്ണം" id="digSeg">
-        <button type="button" aria-pressed="false" data-d="2">2 അക്കം</button><button type="button" aria-pressed="true" data-d="3">3 അക്കം</button>
-      </div>
-      <button class="alt" id="newOrder" type="button">പുതിയ സംഖ്യ (തനിയെ)</button>
-      <span class="spacer"></span>
-      <label for="ownNum" style="font-size:.9rem;color:var(--muted)">സ്വന്തം സംഖ്യ</label>
-      <input id="ownNum" type="number" min="1" max="999" inputmode="numeric" placeholder="1–999">
-      <button class="ghost" id="useOwn" type="button">എടുക്കുക</button>
+      <div class="seg" role="group" aria-label="അക്കങ്ങളുടെ എണ്ണം" id="digSeg"><button type="button" aria-pressed="false" data-d="2">2 അക്കം</button><button type="button" aria-pressed="true" data-d="3">3 അക്കം</button></div>
+      <button class="alt" id="newOrder" type="button">പുതിയ സംഖ്യ</button><span class="grow"></span>
+      <div class="own"><label for="ownNum">സ്വന്തം സംഖ്യ</label><input id="ownNum" type="number" min="1" max="999" inputmode="numeric" placeholder="1–999"><button class="ghost" id="useOwn" type="button">എടുക്കുക</button></div>
     </div>
-    <div class="target"><small>ഉപഭോക്താവിന് വേണ്ട ഈർക്കിൽ</small><div class="num" id="demoTarget">000</div></div>
-    <div class="trays" id="demoTrays" aria-live="polite"></div>
-    <div class="say" id="demoSay"></div>
+    <div class="target"><small>ഉപഭോക്താവിന് വേണ്ട ഈർക്കിൽ</small><div class="num" id="demoTarget" translate="no">000</div></div>
+    <div class="trays" id="demoTrays"></div>
+    <div class="say" id="demoSay" aria-live="polite"></div>
     <div class="act" id="demoAct"></div>
-    <div class="controls">
-      <button class="ghost" id="dPrev" type="button">പിന്നോട്ട്</button>
-      <button id="dNext" type="button">അടുത്തത്</button>
-      <button class="alt" id="dAuto" type="button">സ്വയം ഓടിക്കുക</button>
-      <div class="dots" id="dDots" aria-hidden="true"></div>
-    </div>
+    <div class="dock"><div class="controls"><div class="dots" id="dDots" aria-hidden="true"></div><button class="ghost" id="dPrev" type="button">പിന്നോട്ട്</button><button id="dNext" type="button">അടുത്തത്</button><button class="alt" id="dAuto" type="button">സ്വയം ഓടിക്കുക</button></div></div>
     <p class="note" id="demoNote"></p>
   </div>
+  <div class="intro"><h2>പ്രവർത്തനം 1 · ചന്തയിൽ വാങ്ങാം</h2><p class="sub">ഉപഭോക്താവിന് കുറേ ഈർക്കിൽ വേണം. കെട്ടുകൾ എടുക്കുക, പറയുക, ചോദ്യത്തിന് ഉത്തരം തിരഞ്ഞെടുക്കുക, വരയ്ക്കുക, എഴുതുക. ഓരോ തവണയും പുതിയ സംഖ്യ തനിയെ വരും.</p></div>
 </section>
-
 <section id="play">
-  <h2>പ്രവർത്തനം 2 · ടീം കളി</h2>
-  <p class="sub">ക്ലാസ് ടീമുകളായി തിരിയുക. പ്രൊജക്ടറിലോ ഫോണിലോ ഈ പേജ് കാണിച്ച്, ഓരോ ടീമും ഊഴമനുസരിച്ച് ലക്ഷ്യസംഖ്യ ഉണ്ടാക്കട്ടെ.</p>
-  <div class="panel">
-    <div class="setup">
-      <span>ടീമുകൾ</span>
-      <div class="seg" role="group" aria-label="ടീമുകളുടെ എണ്ണം" id="teamSeg">
-        <button type="button" aria-pressed="false" data-n="2">2</button><button type="button" aria-pressed="true" data-n="3">3</button><button type="button" aria-pressed="false" data-n="4">4</button>
-      </div>
-      <button class="ghost" id="newGame" type="button">പുതിയ കളി</button>
-    </div>
+  <div class="panel stage">
+    <div class="setup"><span>ടീമുകൾ</span><div class="seg" role="group" aria-label="ടീമുകളുടെ എണ്ണം" id="teamSeg"><button type="button" aria-pressed="false" data-n="2">2</button><button type="button" aria-pressed="true" data-n="3">3</button><button type="button" aria-pressed="false" data-n="4">4</button></div><button class="ghost" id="newGame" type="button">പുതിയ കളി</button></div>
     <div class="score" id="score"></div>
-    <div class="target"><small id="whoTurn"></small><div class="num" id="target">000</div></div>
+    <div class="target"><small id="whoTurn"></small><div class="num" id="target" translate="no">000</div></div>
     <div class="trays" id="gameTrays"></div>
     <div class="now" id="now"></div>
-    <div class="controls">
-      <button id="check" type="button">ശരിയാണോ?</button>
-      <button class="ghost" id="clear" type="button">എല്ലാം മാറ്റുക</button>
-      <button class="ghost" id="skip" type="button">മറ്റൊരു സംഖ്യ</button>
-      <button class="alt" id="another" type="button" hidden>വേറൊരു വഴി (+1)</button>
-      <button class="alt" id="nextTurn" type="button" hidden>അടുത്ത ടീം</button>
-    </div>
     <div id="msg" aria-live="polite"></div>
+    <div class="dock"><div class="controls"><button id="check" type="button">ശരിയാണോ?</button><button class="ghost" id="clear" type="button">എല്ലാം മാറ്റുക</button><button class="ghost" id="skip" type="button">മറ്റൊരു സംഖ്യ</button><button class="alt" id="another" type="button" hidden>വേറൊരു വഴി (+1)</button><button class="alt" id="nextTurn" type="button" hidden>അടുത്ത ടീം</button></div></div>
   </div>
-  <p class="note"><b>നിയമം:</b> ഒരു ടീം ലക്ഷ്യസംഖ്യ ശരിയായി ഉണ്ടാക്കിയാൽ 1 പോയിന്റ്. അതേ സംഖ്യ <b>വ്യത്യസ്തമായ മറ്റൊരു വഴിയിൽ</b> ഉണ്ടാക്കിയാൽ ഓരോ പുതിയ വഴിക്കും ഒരു പോയിന്റ് കൂടി. ഒരു നൂറിന് പകരം 10 പത്തുകൾ, ഒരു പത്തിന് പകരം 10 ഒന്നുകൾ വയ്ക്കാം.</p>
+  <div class="intro"><h2>പ്രവർത്തനം 2 · ടീം കളി</h2><p class="sub">ക്ലാസ് ടീമുകളായി തിരിയുക. പ്രൊജക്ടറിലോ ഫോണിലോ ഈ പേജ് കാണിച്ച്, ഓരോ ടീമും ഊഴമനുസരിച്ച് ലക്ഷ്യസംഖ്യ ഉണ്ടാക്കട്ടെ.</p><p class="sub"><b>നിയമം:</b> ഒരു ടീം ലക്ഷ്യസംഖ്യ ശരിയായി ഉണ്ടാക്കിയാൽ 1 പോയിന്റ്. അതേ സംഖ്യ <b>വ്യത്യസ്തമായ മറ്റൊരു വഴിയിൽ</b> ഉണ്ടാക്കിയാൽ ഓരോ പുതിയ വഴിക്കും ഒരു പോയിന്റ് കൂടി. ഒരു നൂറിന് പകരം 10 പത്തുകൾ, ഒരു പത്തിന് പകരം 10 ഒന്നുകൾ വയ്ക്കാം.</p></div>
 </section>
-
 <section id="teacher">
   <h2>അധ്യാപകർക്ക്</h2>
   <p class="sub">യഥാർഥ ഈർക്കിലുകൾ ഉപയോഗിച്ചുള്ള ക്ലാസ് പ്രവർത്തനത്തിന്റെ ഒരു ചെറു മാതൃകയാണ് ഈ പേജ്. കുട്ടികളുടെ കൈകൊണ്ടുള്ള അനുഭവത്തിന് പകരമല്ല ഇത്.</p>
@@ -176,21 +191,65 @@ footer{margin-top:2.5rem;color:var(--muted);font-size:.85rem}
     <li><div><b>ഈ പേജിൽ പ്രവർത്തനം 1.</b> പുതിയ സംഖ്യകൾ തനിയെ വരും; കുട്ടികൾ ഓരോ ഘട്ടവും ചെയ്തുനോക്കട്ടെ. പിന്നെ പ്രവർത്തനം 2 ടീം മത്സരമായി കളിക്കാം.</div></li>
   </ol>
   </div>
-  <div class="two" style="margin-top:.8rem">
+  <div class="two">
     <div class="panel"><h3>നിരീക്ഷിക്കേണ്ടത്</h3><ul><li>ഓരോ അക്കത്തിന്റെ വില കുട്ടി പറയുന്നുണ്ടോ (4 എന്നാൽ 40)?</li><li>ഒരേ സംഖ്യ വ്യത്യസ്ത വഴികളിൽ ഉണ്ടാക്കാൻ കഴിയുന്നുണ്ടോ?</li><li>ഒഴിഞ്ഞ പ്ലേറ്റിന്റെ അർഥം (പൂജ്യം) മനസ്സിലാക്കിയോ?</li></ul></div>
     <div class="panel"><h3>ചോദിക്കാവുന്നത്</h3><ul><li>“ഈ വഴിയിലും സംഖ്യ ഒന്നുതന്നെയോ? എങ്ങനെ ഉറപ്പിച്ചു?”</li><li>“ഏറ്റവും കുറച്ച് കെട്ടുകളിൽ 346 ഉണ്ടാക്കുന്നത് എങ്ങനെ?”</li><li>“805-ൽ പത്തിന്റെ കെട്ട് ഉണ്ടോ?”</li></ul></div>
   </div>
   <footer>ഗണിതപഠന സമീപനം · ക്ലാസ് 3 അധ്യാപക മാനുവലിലെ പ്രവർത്തനം 1–3.</footer>
 </section>
-</div>
+</main></div>
 <script>
 (function(){
-function pile(cls,n){var s='';for(var i=0;i<n;i++)s+='<span class="'+cls+'"></span>';return s}
-function trays(el,h,t,o,adj,anim){
-  var d=[['t-h','നൂറുകൾ','b100',h,100,'h'],['t-t','പത്തുകൾ','b10',t,10,'t'],['t-o','ഒന്നുകൾ','b1',o,1,'o']];
-  el.innerHTML=d.map(function(x){return '<div class="tray '+x[0]+'"><h3>'+x[1]+'</h3><div class="count">'+x[3]+'</div><div class="pile">'+pile(x[2]+(anim&&anim===x[5]?' pop':''),x[3])+'</div><div class="val">= '+(x[3]*x[4])+'</div>'+
-   (adj?'<div class="adj"><button type="button" data-k="'+x[5]+'" data-d="-1" aria-label="'+x[1]+' കുറയ്ക്കുക">−</button><button type="button" data-k="'+x[5]+'" data-d="1" aria-label="'+x[1]+' കൂട്ടുക">+</button></div>':'')+'</div>'}).join('');
+/* ---------- shared look and motion helpers ---------- */
+var CALM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function move(el,frames,ms,opt){if(CALM||!el||!el.animate)return null;opt=opt||{};return el.animate(frames,{duration:ms,easing:opt.ease||'cubic-bezier(.3,1.5,.5,1)',delay:opt.delay||0,fill:opt.fill||'backwards'})}
+function shake(el){move(el,[0,-9,8,-6,4,0].map(function(x){return {transform:'translateX('+x+'px)'}}),380,{ease:'ease-out'})}
+function bump(el){move(el,[{transform:'scale(1.45)'},{transform:'scale(1)'}],320)}
+function showNum(el,v){v=String(v);if(el.textContent===v)return;
+  el.innerHTML=v.split('').map(function(c){return '<i>'+c+'</i>'}).join('');
+  Array.prototype.forEach.call(el.children,function(c,i){move(c,[{transform:'translateY(-60%) rotate(-10deg)',opacity:0},{transform:'none',opacity:1}],420,{delay:i*80})})}
+function confetti(el){if(CALM||!el||!el.animate)return;
+  var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=Math.min(innerHeight-40,Math.max(40,r.top+r.height/2)),cs=['#7c3aed','#2563eb','#f97316','#f7c03f','#10b981','#ec4899'];
+  for(var i=0;i<36;i++){(function(i){var b=document.createElement('div');b.className='bit';b.style.background=cs[i%6];if(i%3===0)b.style.borderRadius='50%';document.body.appendChild(b);
+    var a=Math.PI*(1.1+Math.random()*.8),d=120+Math.random()*220,dx=Math.cos(a)*d,dy=Math.sin(a)*d,s=Math.random()*720-360;
+    var an=b.animate([{transform:'translate('+x+'px,'+y+'px) scale(.4)',opacity:1},{transform:'translate('+(x+dx)+'px,'+(y+dy)+'px) rotate('+s/2+'deg)',opacity:1,offset:.4,easing:'ease-in'},{transform:'translate('+(x+dx*1.25)+'px,'+(y+dy+320)+'px) rotate('+s+'deg)',opacity:0}],{duration:1300+Math.random()*600,easing:'cubic-bezier(.1,.8,.3,1)'});
+    an.onfinish=function(){b.remove()}})(i)}}
+function kid(mode,girl){
+  if(girl===undefined)girl=Math.random()<.5;
+  var skin='#f1c27d',shirt=girl?'#ec4899':'#2563eb',sleeve=girl?'#f9a8d4':'#93c5fd',hair='#3b2a20',who=girl?'പെൺകുട്ടി':'ആൺകുട്ടി';
+  var hs=girl?'<circle cx="26" cy="38" r="9" fill="'+hair+'"/><circle cx="94" cy="38" r="9" fill="'+hair+'"/><path d="M30 38a30 30 0 0 1 60 0c-8-10-20-14-30-14s-22 4-30 14z" fill="'+hair+'"/><circle cx="26" cy="30" r="4" fill="#facc15"/><circle cx="94" cy="30" r="4" fill="#facc15"/>'
+    :'<path d="M30 40a30 30 0 0 1 60 0c-6-9-18-12-30-12s-24 3-30 12z" fill="'+hair+'"/>';
+  var open=function(l){return '<svg viewBox="0 0 120 140" role="img" aria-label="'+l+'">'};
+  var body='<rect x="34" y="82" width="52" height="52" rx="16" fill="'+shirt+'"/><circle cx="60" cy="48" r="28" fill="'+skin+'"/>'+hs;
+  var cheeks='<circle cx="43" cy="57" r="4.5" fill="#f87171" opacity=".45"/><circle cx="77" cy="57" r="4.5" fill="#f87171" opacity=".45"/>';
+  if(mode==='sad'){
+    var ar=function(sx,ex,hx,c){return '<g class="scr '+c+'"><path d="M'+sx+' 100 L'+ex+' 70 L'+hx+' 34" fill="none" stroke="'+sleeve+'" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+hx+'" cy="30" r="7.5" fill="'+skin+'"/></g>'};
+    return open('തലയിൽ കൈവച്ച '+who)+body+'<circle cx="50" cy="50" r="3.2" fill="#1d2433"/><circle cx="70" cy="50" r="3.2" fill="#1d2433"/><path d="M44 45l11-4M76 45l-11-4" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"/>'+cheeks
+      +'<path d="M50 64q10-6 20 0" fill="none" stroke="#7f1d1d" stroke-width="2.6" stroke-linecap="round"/><path d="M96 36c-5 8-6 11-6 14a6 6 0 0 0 12 0c0-3-1-6-6-14z" fill="#60a5fa"/>'+ar(38,12,34,'')+ar(82,108,86,'r')+'</svg>';
+  }
+  var face='<circle cx="50" cy="48" r="3.2" fill="#1d2433"/><circle cx="70" cy="48" r="3.2" fill="#1d2433"/>'+cheeks+'<path d="M48 58q12 13 24 0z" fill="#7f1d1d"/><path d="M52 60q8 5 16 0" fill="#fff" opacity=".9"/>';
+  if(mode==='hi')return open(who)+body+face
+    +'<path d="M38 98L26 118" stroke="'+sleeve+'" stroke-width="12" stroke-linecap="round"/><circle cx="25" cy="121" r="7.5" fill="'+skin+'"/>'
+    +'<g class="wave"><path d="M82 98L102 78" stroke="'+sleeve+'" stroke-width="12" stroke-linecap="round"/><circle cx="104" cy="75" r="7.5" fill="'+skin+'"/></g></svg>';
+  var arm=function(x,c,tx){return '<g class="arm '+c+'" style="transform-origin:'+x+'px 98px"><line x1="'+x+'" y1="98" x2="'+tx+'" y2="80" stroke="'+sleeve+'" stroke-width="12" stroke-linecap="round"/><circle cx="'+tx+'" cy="80" r="7.5" fill="'+skin+'"/></g>'};
+  return open('കൈയടിക്കുന്ന '+who)+'<path class="spark" d="M12 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#facc15"/><path class="spark" d="M104 8l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#fb923c" style="animation-delay:.25s"/>'+body+face+arm(38,'',56)+arm(82,'r',64)+'</svg>';
 }
+function slideIn(el){move(el,[{transform:'translateY(24px) scale(.96)',opacity:0},{transform:'none',opacity:1}],380)}
+
+var shown={};
+function trays(el,h,t,o,adj,anim){
+  var d=[['t-h','നൂറുകൾ','b100',h,100,'h'],['t-t','പത്തുകൾ','b10',t,10,'t'],['t-o','ഒന്നുകൾ','b1',o,1,'o']],was=shown[el.id]||{};
+  el.innerHTML=d.map(function(x){var s='',n=0;for(var i=0;i<x[3];i++){var p=anim===x[5]&&(!adj||i===x[3]-1);s+='<span class="'+x[2]+(p?' pop" style="--n:'+(n++):'')+'"></span>'}
+    return '<div class="tray '+x[0]+(x[3]>9?' dense':'')+'"><h3>'+x[1]+'</h3><div class="count">'+x[3]+'</div><div class="pile">'+s+'</div><div class="val">= '+(x[3]*x[4])+'</div>'+
+    (adj?'<div class="adj"><button type="button" data-k="'+x[5]+'" data-d="-1" aria-label="'+x[1]+' കുറയ്ക്കുക">−</button><button type="button" data-k="'+x[5]+'" data-d="1" aria-label="'+x[1]+' കൂട്ടുക">+</button></div>':'')+'</div>'}).join('');
+  d.forEach(function(x,i){if(was[x[5]]!==undefined&&was[x[5]]!==x[3])bump(el.children[i].querySelector('.count'))});
+  shown[el.id]={h:h,t:t,o:o};
+}
+/* put the clapping / hand-on-head child beside an answer */
+function withKid(box,from){var m=box.firstElementChild;if(!m)return;var ok=m.classList.contains('ok'),no=m.classList.contains('no');
+  if(ok||no){m.className+=' kidcard';m.innerHTML=kid(ok?'happy':'sad')+'<div class="body">'+m.innerHTML+'</div>'}
+  slideIn(m);if(ok)confetti(from||box);
+  var r=m.getBoundingClientRect();if(r.bottom>innerHeight-70)m.scrollIntoView({block:'center',behavior:CALM?'auto':'smooth'})}
 /* ---------- demo (activity 1) ---------- */
 var D={N:0,h:0,t:0,o:0,i:0,digits:3,quiz:null};
 var timer=null,dEl=document.getElementById('demoTrays'),dSay=document.getElementById('demoSay'),dNote=document.getElementById('demoNote'),dDots=document.getElementById('dDots'),dAct=document.getElementById('demoAct');
@@ -228,13 +287,14 @@ function buildSteps(){
   dDots.innerHTML=steps.map(function(){return '<i></i>'}).join('');
 }
 function drawDemo(){
-  document.getElementById('demoTarget').textContent=D.N;
-  var s=steps[D.i];trays(dEl,s.v[0],s.v[1],s.v[2],false,s.a);
-  dSay.innerHTML='<span class="stage-label">'+s.st+'</span><div>'+s.say+'</div>';dNote.innerHTML=s.note;dAct.innerHTML='';
+  showNum(document.getElementById('demoTarget'),D.N);
+  var s=steps[D.i],same=D.seen===D.N+'/'+D.i;D.seen=D.N+'/'+D.i;trays(dEl,s.v[0],s.v[1],s.v[2],false,s.a);
+  dSay.innerHTML='<div class="who">'+kid('hi',D.i===0?D.N%2===0:D.N%2!==0)+'</div><div class="bubble"><span class="stage-label">'+s.st+'</span><div>'+s.say+'</div></div>';if(!same)move(dSay.lastChild,[{transform:'translateX(-14px) scale(.95)',opacity:0},{transform:'none',opacity:1}],360);
+  dNote.innerHTML=s.note;dAct.innerHTML='';
   if(s.quiz){
     var q=s.quiz;dAct.innerHTML='<div class="opts">'+q.opts.map(function(x){return '<button type="button" data-v="'+x+'">'+x+'</button>'}).join('')+'</div><div id="qfb" aria-live="polite"></div>';
     dAct.querySelector('.opts').onclick=function(e){var b=e.target.closest('button');if(!b)return;var v=+b.getAttribute('data-v');
-      document.getElementById('qfb').innerHTML=v===q.cor?'<div class="msg ok">ശരി! '+q.dg+' × '+q.place+' = '+q.cor+'. ഈ അക്കത്തിന്റെ വില '+q.cor+' ആണ്.</div>':'<div class="msg no">'+v+' അല്ല. ട്രേയിലെ കെട്ടുകൾ നോക്കി എണ്ണിനോക്കൂ.</div>'};
+      document.getElementById('qfb').innerHTML=v===q.cor?'<div class="msg ok">ശരി! '+q.dg+' × '+q.place+' = '+q.cor+'. ഈ അക്കത്തിന്റെ വില '+q.cor+' ആണ്.</div>':'<div class="msg no">'+v+' അല്ല. ട്രേയിലെ കെട്ടുകൾ നോക്കി എണ്ണിനോക്കൂ.</div>';withKid(document.getElementById('qfb'),b)};
   }
   if(s.fill){
     var fields=[];if(D.h>0)fields.push(['fh',D.h*100]);if(D.t>0||D.h>0)fields.push(['ft',D.t*10]);fields.push(['fo',D.o]);
@@ -243,19 +303,19 @@ function drawDemo(){
       var ok=fields.every(function(f){var v=document.getElementById(f[0]).value;return v!==''&&+v===f[1]});
       var all=fields.every(function(f){return document.getElementById(f[0]).value!==''});
       document.getElementById('ffb').innerHTML=ok?'<div class="msg ok">ശരി! '+D.N+' = '+fields.map(function(f){return f[1]}).join(' + ')+'. മിടുക്കർ!</div>':'<div class="msg no">'+(all?'ഒന്നുകൂടി നോക്കൂ. ഓരോ സ്ഥാനത്തിന്റെയും വില (നൂറുകൾ × 100, പത്തുകൾ × 10) എഴുതണം.':'എല്ലാ കളവും പൂരിപ്പിക്കൂ.')+'</div>';
-      if(ok)document.getElementById('fnew').hidden=false};
+      withKid(document.getElementById('ffb'));if(ok)document.getElementById('fnew').hidden=false};
     document.getElementById('fnew').onclick=function(){setNumber(pickNumber())};
   }
-  Array.prototype.forEach.call(dDots.children,function(e,i){e.className=i===D.i?'on':''});
+  Array.prototype.forEach.call(dDots.children,function(e,i){e.className=i===D.i?'on':(i<D.i?'past':'')});
   document.getElementById('dPrev').disabled=D.i===0;document.getElementById('dNext').disabled=D.i===steps.length-1;
 }
-function stopAuto(){if(timer){clearInterval(timer);timer=null}document.getElementById('dAuto').textContent='സ്വയം ഓടിക്കുക'}
+function stopAuto(){if(timer){clearInterval(timer);timer=null}dDots.classList.remove('auto');document.getElementById('dAuto').textContent='സ്വയം ഓടിക്കുക'}
 document.getElementById('dPrev').onclick=function(){stopAuto();if(D.i>0){D.i--;drawDemo()}};
 document.getElementById('dNext').onclick=function(){stopAuto();if(D.i<steps.length-1){D.i++;drawDemo()}};
 document.getElementById('dAuto').onclick=function(){
   if(timer){stopAuto();return}
   if(D.i>=steps.length-1||steps[D.i].quiz||steps[D.i].fill){D.i=0}
-  drawDemo();document.getElementById('dAuto').textContent='നിർത്തുക';
+  drawDemo();document.getElementById('dAuto').textContent='നിർത്തുക';dDots.classList.add('auto');
   timer=setInterval(function(){var nx=steps[D.i+1];if(!nx){stopAuto();return}D.i++;drawDemo();if(nx.quiz||nx.fill)stopAuto()},3000);
 };
 document.getElementById('newOrder').onclick=function(){setNumber(pickNumber())};
@@ -278,19 +338,21 @@ function scoreboard(){
   document.getElementById('whoTurn').textContent='ടീം '+(G.turn+1)+'-ന്റെ ഊഴം: ഈ സംഖ്യ ഉണ്ടാക്കൂ';
 }
 function drawGame(anim){
+  var f=document.activeElement,fk=f&&gEl.contains(f)?[f.getAttribute('data-k'),f.getAttribute('data-d')]:null;
   trays(gEl,G.h,G.t,G.o,!G.done,anim);
+  if(fk){f=gEl.querySelector('[data-k="'+fk[0]+'"][data-d="'+fk[1]+'"]');if(f)f.focus({preventScroll:true})}
   document.getElementById('now').innerHTML='ഇപ്പോൾ ഉണ്ടാക്കിയത്: <b>'+val()+'</b>';
 }
 function startTurn(){
   G.target=newTarget();G.h=G.t=G.o=0;G.done=false;G.ways=[];
-  document.getElementById('target').textContent=G.target;
+  showNum(document.getElementById('target'),G.target);
   document.getElementById('msg').innerHTML='';
   ['another','nextTurn'].forEach(function(id){document.getElementById(id).hidden=true});
   document.getElementById('check').disabled=false;document.getElementById('clear').disabled=false;
   scoreboard();drawGame();
 }
 function newGame(){G.scores=[];for(var i=0;i<G.n;i++)G.scores.push(0);G.turn=0;startTurn()}
-function msg(c,t){document.getElementById('msg').innerHTML='<div class="msg '+c+'">'+t+'</div>'}
+function msg(c,t){document.getElementById('msg').innerHTML='<div class="msg '+c+'">'+t+'</div>';withKid(document.getElementById('msg'))}
 function wayText(w){return w[0]+' നൂറ് + '+w[1]+' പത്ത് + '+w[2]+' ഒന്ന്'}
 gEl.addEventListener('click',function(e){
   var b=e.target.closest('button[data-k]');if(!b||G.done)return;
@@ -308,19 +370,24 @@ document.getElementById('check').onclick=function(){
   if(G.ways.some(function(x){return x.join('-')===key})){msg('info','ഈ വഴി നേരത്തേ ഉപയോഗിച്ചു. വ്യത്യസ്തമായ ഒരു വഴി കണ്ടെത്തൂ.');return}
   G.ways.push(w);G.scores[G.turn]++;scoreboard();
   var first=G.ways.length===1;
-  document.getElementById('msg').innerHTML='<div class="msg ok">'+(first?'ശരി! '+G.target+' = '+wayText(w)+'. ടീമിന് 1 പോയിന്റ്.':'പുതിയ വഴി! '+wayText(w)+'. +1 പോയിന്റ്.')+'<ol class="ways">'+G.ways.map(function(x){return '<li>'+wayText(x)+'</li>'}).join('')+'</ol></div>';
+  document.getElementById('msg').innerHTML='<div class="msg ok">'+(first?'ശരി! '+G.target+' = '+wayText(w)+'. ടീമിന് 1 പോയിന്റ്.':'പുതിയ വഴി! '+wayText(w)+'. +1 പോയിന്റ്.')+'<ol class="ways">'+G.ways.map(function(x){return '<li>'+wayText(x)+'</li>'}).join('')+'</ol></div>';withKid(document.getElementById('msg'),document.getElementById('target'));bump(document.querySelector('.team.on span'));
   document.getElementById('another').hidden=false;document.getElementById('nextTurn').hidden=false;
 };
 document.getElementById('another').onclick=function(){G.h=G.t=G.o=0;drawGame();document.getElementById('another').hidden=true;document.getElementById('nextTurn').hidden=true;
   var m=document.querySelector('#msg .msg');if(m)m.insertAdjacentHTML('beforeend','<div>ഇനി അതേ സംഖ്യ മറ്റൊരു വഴിയിൽ ഉണ്ടാക്കൂ.</div>')};
 document.getElementById('nextTurn').onclick=function(){G.turn=(G.turn+1)%G.n;startTurn()};
-document.getElementById('skip').onclick=function(){G.target=newTarget();G.h=G.t=G.o=0;G.ways=[];document.getElementById('target').textContent=G.target;document.getElementById('msg').innerHTML='';['another','nextTurn'].forEach(function(id){document.getElementById(id).hidden=true});drawGame()};
+document.getElementById('skip').onclick=function(){G.target=newTarget();G.h=G.t=G.o=0;G.ways=[];showNum(document.getElementById('target'),G.target);document.getElementById('msg').innerHTML='';['another','nextTurn'].forEach(function(id){document.getElementById(id).hidden=true});drawGame()};
 document.getElementById('newGame').onclick=newGame;
 Array.prototype.forEach.call(document.querySelectorAll('#teamSeg button'),function(b){b.onclick=function(){
   Array.prototype.forEach.call(document.querySelectorAll('#teamSeg button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
   G.n=+b.getAttribute('data-n');newGame()}});
 newGame();
+/* ---------- one part at a time ---------- */
+function view(){var id=location.hash.slice(1);if(['demo','play','teacher'].indexOf(id)<0)id='demo';
+  if(id!=='demo')stopAuto();
+  ['demo','play','teacher'].forEach(function(x){var s=document.getElementById(x);if(x===id&&s.hidden)setTimeout(function(){move(s,[{transform:'translateY(14px)',opacity:0},{transform:'none',opacity:1}],300,{ease:'ease-out'})},0);s.hidden=x!==id});
+  Array.prototype.forEach.call(document.querySelectorAll('#views a'),function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+document.getElementById('views').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();try{history.replaceState(null,'',a.getAttribute('href'))}catch(x){location.hash=a.getAttribute('href')}view();scrollTo(0,0)});
+window.addEventListener('hashchange',view);view();
 })();
-</script>
-
-</body></html>
+</script></body></html>
