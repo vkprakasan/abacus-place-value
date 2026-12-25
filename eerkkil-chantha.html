@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ഈർക്കിൽ ചന്ത</title>
-<meta name="description" content="Malayalam classroom game for Class 3 place value. A shop where sticks are bundled into hundreds, tens and ones, then a team game to build random numbers.">
+<meta name="description" content="Malayalam classroom game for Class 3 place value. Tie a heap of sticks into tens and hundreds, then a team game to build numbers.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap">
 <style>
 /* Purple, blue and orange always mean hundreds, tens and ones. Green is for actions. */
@@ -147,25 +147,38 @@ footer{margin-top:1.4rem;color:var(--muted);font-size:.85rem}
 .target .num{font-size:clamp(3.2rem,14vh,8rem)}}
 @media (min-width:900px) and (min-height:640px){.tray{--ps:clamp(46px,7.5vh,72px)}.dense{--ps:clamp(32px,4.6vh,46px)}}
 @media (orientation:landscape) and (max-height:520px){.tray{--ps:26px}.dense{--ps:18px}.dock{position:static;padding:0}.adj button{width:42px;height:42px}}
+.heap{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+#pile{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0;background:var(--os);border-radius:18px;padding:.6rem .4rem;cursor:pointer;touch-action:manipulation}
+#pile i{width:14px;height:42px;display:grid;place-items:center}
+#pile i::after{content:"";width:4px;height:40px;border-radius:3px;background:var(--wood);transform:translateY(var(--y)) rotate(var(--r))}
+#pile i.on::after{background:#c0392b;transform:scaleY(1.1)}
+#pile.rest{cursor:default}
+.made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.mbox h3{font-size:.95rem}.mbox{border-radius:16px;padding:.4rem .3rem .6rem;text-align:center;min-height:120px}
+.mbox>div{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.mbox b{display:block;border-radius:4px;background:repeating-linear-gradient(90deg,var(--wood) 0 2px,var(--wood-l) 2px 4px);position:relative}
+.mbox b.tie{width:20px;height:40px}.mbox b.big{width:70px;height:56px}
+.mbox b.tie::after,.mbox b.big::after{content:"";position:absolute;left:-2px;right:-2px;top:44%;height:6px;border-radius:4px;background:#c0392b}
+.mbox b.one{width:4px;height:40px;background:var(--wood)}
+.heap .fill{justify-content:center}.heap .fill label{display:grid;justify-items:center;font-size:1rem}.heap .fill+.controls{justify-content:center;margin-top:.6rem}
 </style></head><body><div class="wrap">
 <header class="topbar"><a class="back" href="./" aria-label="എല്ലാ പ്രവർത്തനങ്ങൾ"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3L5 9l6 6"/></svg><span>എല്ലാ പ്രവർത്തനങ്ങൾ</span></a><h1>ഈർക്കിൽ ചന്ത</h1><div class="kicker">ക്ലാസ് 3 · യൂണിറ്റ് 3 · ആയിരം... ആയിരം...</div></header>
-<nav class="seg" id="views" aria-label="ഭാഗങ്ങൾ"><a href="#demo">ചന്തയിൽ വാങ്ങാം</a><a href="#play">ടീം കളി</a><a href="#teacher">അധ്യാപകർക്ക്</a></nav>
+<nav class="seg" id="views" aria-label="ഭാഗങ്ങൾ"><a href="#demo">കെട്ടുകൾ ഉണ്ടാക്കാം</a><a href="#play">ടീം കളി</a><a href="#teacher">അധ്യാപകർക്ക്</a></nav>
 <main>
 <section id="demo">
-  <div class="panel stage">
+  <div class="panel heap">
     <div class="order">
       <div class="seg" role="group" aria-label="അക്കങ്ങളുടെ എണ്ണം" id="digSeg"><button type="button" aria-pressed="false" data-d="2">2 അക്കം</button><button type="button" aria-pressed="true" data-d="3">3 അക്കം</button></div>
-      <button class="alt" id="newOrder" type="button">പുതിയ സംഖ്യ</button><span class="grow"></span>
-      <div class="own"><label for="ownNum">സ്വന്തം സംഖ്യ</label><input id="ownNum" type="number" min="1" max="999" inputmode="numeric" placeholder="1–999"><button class="ghost" id="useOwn" type="button">എടുക്കുക</button></div>
+      <button class="alt" id="newOrder" type="button">പുതിയ കൂമ്പാരം</button>
     </div>
-    <div class="target"><small>ഉപഭോക്താവിന് വേണ്ട ഈർക്കിൽ</small><div class="num" id="demoTarget" translate="no">000</div></div>
-    <div class="trays" id="demoTrays"></div>
-    <div class="say" id="demoSay" aria-live="polite"></div>
-    <div class="act" id="demoAct"></div>
-    <div class="dock"><div class="controls"><div class="dots" id="dDots" aria-hidden="true"></div><button class="ghost" id="dPrev" type="button">പിന്നോട്ട്</button><button id="dNext" type="button">അടുത്തത്</button><button class="alt" id="dAuto" type="button">സ്വയം ഓടിക്കുക</button></div></div>
-    <p class="note" id="demoNote"></p>
+    <div class="say" aria-live="polite"><div class="who" id="hWho"></div><div class="bubble" id="hSay"></div></div>
+    <div id="pile" translate="no"></div>
+    <div class="controls"><button id="tie10" type="button">10 എണ്ണം കെട്ടുക</button><button class="alt" id="tie100" type="button">10 കെട്ടുകൾ → 1 നൂറ്</button></div>
+    <div class="made"><div class="mbox t-h"><h3>നൂറ്</h3><div id="mh"></div></div><div class="mbox t-t"><h3>പത്തുകൾ</h3><div id="mt"></div></div><div class="mbox t-o"><h3>ഒന്നുകൾ</h3><div id="mo"></div></div></div>
+    <div id="write"></div>
+    <div id="ffb" aria-live="polite"></div>
   </div>
-  <div class="intro"><h2>ചന്തയിൽ വാങ്ങാം (പ്രവർത്തനം 1)</h2><p class="sub">ഉപഭോക്താവിന് കുറേ ഈർക്കിൽ വേണം. കെട്ടുകൾ എടുക്കുക, പറയുക, ചോദ്യത്തിന് ഉത്തരം തിരഞ്ഞെടുക്കുക, വരയ്ക്കുക, എഴുതുക. ഓരോ തവണയും പുതിയ സംഖ്യ തനിയെ വരും.</p></div>
+  <div class="intro"><h2>കെട്ടുകൾ ഉണ്ടാക്കാം (പ്രവർത്തനം 1)</h2><p class="sub">ഈർക്കിൽ കൂമ്പാരത്തിൽനിന്ന് 10 എണ്ണം വീതം കെട്ടുക. പത്ത് കെട്ടുകൾ ചേർത്ത് ഒരു നൂറ്. അവസാനം എത്ര നൂറ്, പത്ത്, ഒന്ന് എന്ന് എഴുതുക.</p></div>
 </section>
 <section id="play">
   <div class="panel stage">
@@ -188,7 +201,7 @@ footer{margin-top:1.4rem;color:var(--muted);font-size:.85rem}
     <li><div><b>പത്തിന്റെ കെട്ടുകൾ.</b> എണ്ണൽ എളുപ്പമാക്കാൻ എന്തു ചെയ്യാം എന്ന് കുട്ടികൾ കണ്ടെത്തട്ടെ. പത്ത് കെട്ടുകൾ ചേർത്ത് ഒരു നൂറ്.</div></li>
     <li><div><b>ചന്ത കളി.</b> ഒരു കുട്ടി കടക്കാരൻ, മറ്റൊരാൾ ഉപഭോക്താവ്. “37 ഈർക്കിൽ വേണം” എന്ന് പറഞ്ഞാൽ 3 കെട്ടും 7 ഒറ്റയും.</div></li>
     <li><div><b>പറയുക, വരയ്ക്കുക, എഴുതുക.</b> പ്ലേറ്റുകൾ നോക്കി സ്വന്തം വാക്കിൽ പറയുക; ചതുരം, വര, കുത്ത് എന്നിങ്ങനെ വരയ്ക്കുക; 346 = 300 + 40 + 6 എന്ന് എഴുതുക.</div></li>
-    <li><div><b>ഈ പേജിലെ “ചന്തയിൽ വാങ്ങാം” (പ്രവർത്തനം 1).</b> പുതിയ സംഖ്യകൾ തനിയെ വരും; കുട്ടികൾ ഓരോ ഘട്ടവും ചെയ്തുനോക്കട്ടെ. പിന്നെ പ്രവർത്തനം 3-നൊപ്പം ടീം കളി മത്സരമായി കളിക്കാം.</div></li>
+    <li><div><b>ഈ പേജിലെ “കെട്ടുകൾ ഉണ്ടാക്കാം” (പ്രവർത്തനം 1).</b> ഈർക്കിൽ കൂമ്പാരം കുട്ടികൾ സ്വയം കെട്ടി എണ്ണട്ടെ. പിന്നെ പ്രവർത്തനം 3-നൊപ്പം ടീം കളി മത്സരമായി കളിക്കാം.</div></li>
   </ol>
   </div>
   <div class="two">
@@ -250,80 +263,51 @@ function withKid(box,from){var m=box.firstElementChild;if(!m)return;var ok=m.cla
   if(ok||no){m.className+=' kidcard';m.innerHTML=kid(ok?'happy':'sad')+'<div class="body">'+m.innerHTML+'</div>'}
   slideIn(m);if(ok)confetti(from||box);
   var r=m.getBoundingClientRect();if(r.bottom>innerHeight-70)m.scrollIntoView({block:'center',behavior:CALM?'auto':'smooth'})}
-/* ---------- demo (activity 1) ---------- */
-var D={N:0,h:0,t:0,o:0,i:0,digits:3,quiz:null};
-var timer=null,dEl=document.getElementById('demoTrays'),dSay=document.getElementById('demoSay'),dNote=document.getElementById('demoNote'),dDots=document.getElementById('dDots'),dAct=document.getElementById('demoAct');
+/* ---------- heap (activity 1) ---------- */
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
-function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),x=a[i];a[i]=a[j];a[j]=x}return a}
-function pickNumber(){
-  if(D.digits===2)return rnd(11,99);
-  var h=rnd(1,9),t=rnd(0,9),o=rnd(0,9),r=Math.random();
-  if(r<.25)t=0;else if(r<.4)o=0;
-  return h*100+t*10+o;
-}
-function setNumber(n){D.N=n;D.h=Math.floor(n/100);D.t=Math.floor(n/10)%10;D.o=n%10;D.i=0;D.quiz=null;stopAuto();buildSteps();drawDemo()}
-var steps=[];
-function part(n,unit){return n+' '+unit}
-function buildSteps(){
-  var h=D.h,t=D.t,o=D.o,N=D.N;steps=[];
-  steps.push({v:[0,0,0],st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'ഉപഭോക്താവ്: “എനിക്ക് <b>'+N+'</b> ഈർക്കിൽ വേണം.”',note:'<b>ചോദിക്കാം:</b> '+N+' ഈർക്കിൽ ഒന്നൊന്നായി എണ്ണുന്നതിനു പകരം എളുപ്പമാക്കാൻ എന്തു ചെയ്യാം?'});
-  if(h>0)steps.push({v:[h,0,0],a:'h',st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'കടക്കാരൻ ആദ്യം <b>നൂറിന്റെ കെട്ടുകൾ</b> എടുക്കുന്നു: '+h+' എണ്ണം.',note:'<b>ചോദിക്കാം:</b> ഒരു നൂറ് കെട്ടിൽ എത്ര പത്തിന്റെ കെട്ടുണ്ട്?'});
-  else steps.push({v:[0,0,0],st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'ഈ സംഖ്യയിൽ <b>നൂറിന്റെ കെട്ട് വേണ്ട</b> (0).',note:'<b>ചോദിക്കാം:</b> '+N+' നൂറിനെക്കാൾ വലുതോ ചെറുതോ?'});
-  if(t>0)steps.push({v:[h,t,0],a:'t',st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'പിന്നെ <b>പത്തിന്റെ കെട്ടുകൾ</b>: '+t+' എണ്ണം.',note:'<b>ശ്രദ്ധിക്കാം:</b> '+t+' കെട്ടുകൾ എന്നാൽ '+(t*10)+' ഈർക്കിൽ എന്ന് കുട്ടി പറയുന്നുണ്ടോ?'});
-  else steps.push({v:[h,0,0],st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'<b>പത്തിന്റെ കെട്ട് ഇല്ല</b> (0). ആ പ്ലേറ്റ് ഒഴിഞ്ഞുകിടക്കും.',note:'<b>ചോദിക്കാം:</b> ഒഴിഞ്ഞ പ്ലേറ്റ് ഏത് അക്കത്തെ സൂചിപ്പിക്കുന്നു? (പൂജ്യം)'});
-  if(o>0)steps.push({v:[h,t,o],a:'o',st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'ബാക്കി <b>ഒറ്റ ഈർക്കിൽ</b>: '+o+' എണ്ണം.',note:'<b>ചോദിക്കാം:</b> ഒരു കെട്ടും ഇല്ലാത്ത ഈർക്കിലുകളെ എന്തു വിളിക്കും?'});
-  else steps.push({v:[h,t,0],st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'<b>ഒറ്റ ഈർക്കിൽ ഇല്ല</b> (0). എല്ലാം കെട്ടുകളായി.',note:'<b>ചോദിക്കാം:</b> ഒന്നുകളുടെ പ്ലേറ്റ് ഒഴിഞ്ഞാൽ സംഖ്യയുടെ അവസാന അക്കം എന്താകും?'});
-  function w(n,u){return n>0?'<b>'+n+'</b> '+u:'<b>പൂജ്യം</b> '+u}
-  var parts=[];if(h>0)parts.push(w(h,'നൂറ്'));if(t>0||h===0)parts.push(w(t,'പത്ത്'));parts.push(w(o,'ഒന്ന്'));
-  steps.push({v:[h,t,o],st:'ഘട്ടം 2 · ഭാഷ',say:'കുട്ടി സ്വന്തം വാക്കിൽ പറയുന്നു: “'+parts.join(' ')+'.”',note:'<b>ശ്രദ്ധിക്കാം:</b> ഭാഷാഘട്ടം ഒഴിവാക്കരുത്. പറയാൻ കഴിയുമ്പോഴേ ചിഹ്നത്തിന് അർഥം കിട്ടൂ.'});
-  // quiz
-  var place=t>0?10:(h>0?100:1),dg=place===10?t:(place===100?h:o),cor=dg*place;
-  var pool=[cor,dg,cor*10,place===100?dg*10:dg*100];var u=[];pool.forEach(function(x){if(u.indexOf(x)<0)u.push(x)});
-  var opts=shuffle(u.filter(function(x){return x!==cor}).slice(0,2).concat([cor]));
-  var unit=place===100?'നൂറുകൾ':(place===10?'പത്തുകൾ':'ഒന്നുകൾ');
-  steps.push({v:[h,t,o],st:'ഘട്ടം 2 · ഭാഷ',say:'ചോദ്യം: <b>'+dg+' '+unit+'</b> എന്നാൽ എത്ര ഈർക്കിൽ?',quiz:{opts:opts,cor:cor,dg:dg,place:place},note:'<b>ശ്രദ്ധിക്കാം:</b> “'+dg+'” എന്ന അക്കത്തിന്റെ വില അതിന്റെ സ്ഥാനമനുസരിച്ച് മാറുന്നു.'});
-  steps.push({v:[h,t,o],st:'ഘട്ടം 3 · ചിത്രം',say:'ഇനി നോട്ട്ബുക്കിൽ വരയ്ക്കുക: നൂറിന് <b>ചതുരം</b>, പത്തിന് <b>വര</b>, ഒന്നിന് <b>കുത്ത്</b>. മുകളിലെ ചിത്രം നോക്കി വരച്ചുനോക്കൂ.',note:'<b>ശ്രദ്ധിക്കാം:</b> ചിത്രത്തിൽ തെറ്റിയ കുട്ടികളെ വീണ്ടും ഈർക്കിലിലേക്ക് മടക്കുക.'});
-  steps.push({v:[h,t,o],st:'ഘട്ടം 4 · ചിഹ്നം',say:'ഇനി എഴുതൂ: <b>'+N+'</b> എന്ന സംഖ്യയെ നൂറുകളും പത്തുകളും ഒന്നുകളുമായി പിരിച്ചെഴുതുക.',fill:true,note:'<b>ചോദിക്കാം:</b> '+(h>0?(o*100+t*10+h)+' ഉം '+N+' ഉം ഒരേ അക്കങ്ങളാണ്. സംഖ്യ ഒന്നാണോ? എന്തുകൊണ്ട്?':'ഒന്നുകളും പത്തുകളും മാറ്റിവച്ചാൽ സംഖ്യ ഒന്നുതന്നെയോ?')});
-  dDots.innerHTML=steps.map(function(){return '<i></i>'}).join('');
-}
-function drawDemo(){
-  showNum(document.getElementById('demoTarget'),D.N);
-  var s=steps[D.i],same=D.seen===D.N+'/'+D.i;D.seen=D.N+'/'+D.i;trays(dEl,s.v[0],s.v[1],s.v[2],false,s.a);
-  dSay.innerHTML='<div class="who">'+kid('hi',D.i===0?D.N%2===0:D.N%2!==0)+'</div><div class="bubble"><span class="stage-label">'+s.st+'</span><div>'+s.say+'</div></div>';if(!same)move(dSay.lastChild,[{transform:'translateX(-14px) scale(.95)',opacity:0},{transform:'none',opacity:1}],360);
-  dNote.innerHTML=s.note;dAct.innerHTML='';
-  if(s.quiz){
-    var q=s.quiz;dAct.innerHTML='<div class="opts">'+q.opts.map(function(x){return '<button type="button" data-v="'+x+'">'+x+'</button>'}).join('')+'</div><div id="qfb" aria-live="polite"></div>';
-    dAct.querySelector('.opts').onclick=function(e){var b=e.target.closest('button');if(!b)return;var v=+b.getAttribute('data-v');
-      document.getElementById('qfb').innerHTML=v===q.cor?'<div class="msg ok">ശരി! '+q.dg+' × '+q.place+' = '+q.cor+'. ഈ അക്കത്തിന്റെ വില '+q.cor+' ആണ്.</div>':'<div class="msg no">'+v+' അല്ല. ട്രേയിലെ കെട്ടുകൾ നോക്കി എണ്ണിനോക്കൂ.</div>';withKid(document.getElementById('qfb'),b)};
-  }
-  if(s.fill){
-    var fields=[];if(D.h>0)fields.push(['fh',D.h*100]);if(D.t>0||D.h>0)fields.push(['ft',D.t*10]);fields.push(['fo',D.o]);
-    dAct.innerHTML='<div class="fill"><span>'+D.N+' =</span>'+fields.map(function(f,i){return (i?'<span>+</span>':'')+'<input type="number" inputmode="numeric" id="'+f[0]+'" aria-label="മൂല്യം '+(i+1)+'">'}).join('')+'</div><div class="controls"><button type="button" id="fchk">പരിശോധിക്കൂ</button><button type="button" class="alt" id="fnew" hidden>പുതിയ സംഖ്യ</button></div><div id="ffb" aria-live="polite"></div>';
-    document.getElementById('fchk').onclick=function(){
-      var ok=fields.every(function(f){var v=document.getElementById(f[0]).value;return v!==''&&+v===f[1]});
-      var all=fields.every(function(f){return document.getElementById(f[0]).value!==''});
-      document.getElementById('ffb').innerHTML=ok?'<div class="msg ok">ശരി! '+D.N+' = '+fields.map(function(f){return f[1]}).join(' + ')+'. മിടുക്കർ!</div>':'<div class="msg no">'+(all?'ഒന്നുകൂടി നോക്കൂ. ഓരോ സ്ഥാനത്തിന്റെയും വില (നൂറുകൾ × 100, പത്തുകൾ × 10) എഴുതണം.':'എല്ലാ കളവും പൂരിപ്പിക്കൂ.')+'</div>';
-      withKid(document.getElementById('ffb'));if(ok)document.getElementById('fnew').hidden=false};
-    document.getElementById('fnew').onclick=function(){setNumber(pickNumber())};
-  }
-  Array.prototype.forEach.call(dDots.children,function(e,i){e.className=i===D.i?'on':(i<D.i?'past':'')});
-  document.getElementById('dPrev').disabled=D.i===0;document.getElementById('dNext').disabled=D.i===steps.length-1;
-}
-function stopAuto(){if(timer){clearInterval(timer);timer=null}dDots.classList.remove('auto');document.getElementById('dAuto').textContent='സ്വയം ഓടിക്കുക'}
-document.getElementById('dPrev').onclick=function(){stopAuto();if(D.i>0){D.i--;drawDemo()}};
-document.getElementById('dNext').onclick=function(){stopAuto();if(D.i<steps.length-1){D.i++;drawDemo()}};
-document.getElementById('dAuto').onclick=function(){
-  if(timer){stopAuto();return}
-  if(D.i>=steps.length-1||steps[D.i].quiz||steps[D.i].fill){D.i=0}
-  drawDemo();document.getElementById('dAuto').textContent='നിർത്തുക';dDots.classList.add('auto');
-  timer=setInterval(function(){var nx=steps[D.i+1];if(!nx){stopAuto();return}D.i++;drawDemo();if(nx.quiz||nx.fill)stopAuto()},3000);
-};
-document.getElementById('newOrder').onclick=function(){setNumber(pickNumber())};
-document.getElementById('useOwn').onclick=function(){var v=parseInt(document.getElementById('ownNum').value,10);if(v>=1&&v<=999)setNumber(v);else document.getElementById('demoNote').innerHTML='<b>1 മുതൽ 999 വരെയുള്ള ഒരു സംഖ്യ നൽകൂ.</b>'};
+function $(id){return document.getElementById(id)}
+var H={N:0,loose:0,t:0,h:0,sel:0,digits:3,done:false},pile=$('pile');
+function newHeap(){var n;do{n=H.digits===2?rnd(23,69):rnd(112,159)}while(n===H.N||n%10===0);
+  H.N=n;H.loose=n;H.t=0;H.h=0;H.sel=0;H.done=false;
+  var x='';for(var i=0;i<n;i++)x+='<i style="--r:'+rnd(-38,38)+'deg;--y:'+rnd(-5,5)+'px"></i>';pile.innerHTML=x;
+  $('ffb').innerHTML='';$('write').innerHTML='';drawHeap()}
+function ready(){return H.loose<10&&H.t<10}
+function bundle(cls,n){var s='';for(var i=0;i<n;i++)s+='<b class="'+cls+'"></b>';return s}
+function tell(){
+  if(H.done)return 'ശരി! കൂമ്പാരത്തിൽ <b>'+H.N+'</b> ഈർക്കിൽ ഉണ്ടായിരുന്നു.';
+  if(ready())return 'കെട്ടിക്കഴിഞ്ഞു! ഇനി എണ്ണി താഴെ എഴുതൂ.';
+  if(H.t>=10)return 'പത്തിന്റെ <b>10 കെട്ടുകൾ</b> ആയി. ഇവ ചേർത്ത് വലിയ കെട്ട് ഉണ്ടാക്കൂ.';
+  if(H.t===0&&H.h===0)return H.sel?'<b>'+H.sel+'</b> … 10 ആകുന്നതുവരെ തൊടൂ.':'എത്ര ഈർക്കിൽ ഉണ്ടെന്ന് കണ്ടുപിടിക്കാം. ഓരോന്നായി തൊട്ട് <b>10 എണ്ണം</b> എണ്ണൂ.';
+  return 'മിടുക്ക്! ഇനിയും 10 വീതം കെട്ടൂ.'}
+function drawHeap(){
+  $('hSay').innerHTML=tell();
+  $('mh').innerHTML=bundle('big',H.h);$('mt').innerHTML=bundle('tie',H.t);$('mo').innerHTML=ready()?bundle('one',H.loose):'';
+  $('tie10').hidden=!(H.h+H.t>0&&H.loose>=10&&H.t<10);$('tie100').hidden=H.t<10;
+  pile.hidden=H.loose===0;pile.classList.toggle('rest',ready());
+  if(ready()&&!$('write').firstChild&&!H.done)askCount()}
+function tie(){var el=pile.children;for(var i=0;i<10;i++){var x=pile.querySelector('i.on')||el[el.length-1];pile.removeChild(x)}
+  H.loose-=10;H.t++;H.sel=0;drawHeap();bump($('mt').lastChild)}
+pile.onclick=function(e){if(H.t>=10||ready())return;
+  var x=e.target.tagName==='I'&&!e.target.classList.contains('on')?e.target:pile.querySelector('i:not(.on)');if(!x)return;
+  x.classList.add('on');H.sel++;if(H.sel===10)tie();else $('hSay').innerHTML=tell()};
+$('tie10').onclick=function(){if(H.loose>=10&&H.t<10)tie()};
+$('tie100').onclick=function(){if(H.t<10)return;H.t-=10;H.h++;drawHeap();bump($('mh').lastChild);confetti($('mh'))};
+function askCount(){
+  $('write').innerHTML='<div class="fill">'+['നൂറ്','പത്ത്','ഒന്ന്'].map(function(n){return '<label><input type="number" inputmode="numeric" aria-label="'+n+'">'+n+'</label>'}).join('')+'</div><div class="controls"><button type="button" id="fchk">ശരിയാണോ?</button></div>';
+  $('fchk').onclick=function(){if(H.done)return;
+    var want=[H.h,H.t,H.loose],f=$('write').querySelectorAll('input');
+    var ok=want.every(function(v,i){return f[i].value!==''&&+f[i].value===v});
+    if(ok){H.done=true;this.hidden=true;$('hSay').innerHTML=tell();
+      var parts=[];if(H.h)parts.push(H.h*100);parts.push(H.t*10,H.loose);
+      $('ffb').innerHTML='<div class="msg ok">ശരി! '+H.N+' = '+parts.join(' + ')+'. മിടുക്കർ!</div>'}
+    else $('ffb').innerHTML='<div class="msg no">ഒന്നുകൂടി എണ്ണിനോക്കൂ. ഓരോ തരം കെട്ടും എത്ര എണ്ണം ഉണ്ട്?</div>';
+    withKid($('ffb'),this)}}
+$('newOrder').onclick=newHeap;
 Array.prototype.forEach.call(document.querySelectorAll('#digSeg button'),function(b){b.onclick=function(){
   Array.prototype.forEach.call(document.querySelectorAll('#digSeg button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-  D.digits=+b.getAttribute('data-d');setNumber(pickNumber())}});
-setNumber(pickNumber());
+  H.digits=+b.getAttribute('data-d');newHeap()}});
+$('hWho').innerHTML=kid('hi');newHeap();
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),x=a[i];a[i]=a[j];a[j]=x}return a}
 /* ---------- game ---------- */
 var G={n:3,scores:[],turn:0,target:0,h:0,t:0,o:0,done:false,ways:[]};
 var gEl=document.getElementById('gameTrays');
@@ -384,7 +368,6 @@ Array.prototype.forEach.call(document.querySelectorAll('#teamSeg button'),functi
 newGame();
 /* ---------- one part at a time ---------- */
 function view(){var id=location.hash.slice(1);if(['demo','play','teacher'].indexOf(id)<0)id='demo';
-  if(id!=='demo')stopAuto();
   ['demo','play','teacher'].forEach(function(x){var s=document.getElementById(x);if(x===id&&s.hidden)setTimeout(function(){move(s,[{transform:'translateY(14px)',opacity:0},{transform:'none',opacity:1}],300,{ease:'ease-out'})},0);s.hidden=x!==id});
   Array.prototype.forEach.call(document.querySelectorAll('#views a'),function(a){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
 document.getElementById('views').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();try{history.replaceState(null,'',a.getAttribute('href'))}catch(x){location.hash=a.getAttribute('href')}view();scrollTo(0,0)});
