@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ഈർക്കിൽ ചന്ത</title>
+<meta name="claude:search" content="Malayalam classroom game for Class 3 place value. Activity 1 is a shop where a random number of sticks is bundled into hundreds, tens and ones, then said, drawn and written; activity 2 is a team game on a shared screen where groups build random three-digit numbers. Includes teacher notes. Place value game, base-ten blocks, math manipulatives.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@500;700;800&family=Noto+Sans+Malayalam:wght@400;500;700&display=swap">
+<style>
+:root{
+  /* layout: one narrow reading column; a demo stage, then a team game board, then teacher notes */
+  --bg:#faf8ff;--surface:#ffffff;--ink:#241d3b;--muted:#6a6285;--line:#e4def5;
+  --hun:#7c3aed;--hun-soft:#ece4ff;--ten:#2563eb;--ten-soft:#e0ebff;--one:#c2570c;--one-soft:#ffeedb;
+  --good:#0f766e;--good-soft:#dff4f0;--bad:#b42318;--bad-soft:#fde8e6;
+  --display:'Anek Malayalam','Noto Sans Malayalam',system-ui,sans-serif;--body:'Noto Sans Malayalam','Anek Malayalam',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#15112a;--surface:#1f1a3a;--ink:#f1eeff;--muted:#a9a1c9;--line:#3a3361;
+  --hun:#a78bfa;--hun-soft:#2f2558;--ten:#7aa7ff;--ten-soft:#1f2e58;--one:#ffa25a;--one-soft:#43291a;
+  --good:#4fd1c0;--good-soft:#173a38;--bad:#ff8a80;--bad-soft:#4a2220;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15112a;--surface:#1f1a3a;--ink:#f1eeff;--muted:#a9a1c9;--line:#3a3361;
+  --hun:#a78bfa;--hun-soft:#2f2558;--ten:#7aa7ff;--ten-soft:#1f2e58;--one:#ffa25a;--one-soft:#43291a;
+  --good:#4fd1c0;--good-soft:#173a38;--bad:#ff8a80;--bad-soft:#4a2220;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;
+  padding-block:0 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.3;text-wrap:balance;margin:0}
+header.top{padding-block:2rem 1rem}
+.eyebrow{font-size:.8rem;letter-spacing:.06em;color:var(--hun);font-weight:700}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800;margin-top:.25rem}
+.lede{color:var(--muted);max-width:60ch;margin:.5rem 0 0}
+nav.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.25rem}
+nav.tabs a{padding:.45rem .95rem;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;background:var(--surface)}
+nav.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--ten);outline-offset:2px}
+section{margin-top:2.5rem}
+section>h2{font-size:1.6rem;font-weight:800}
+section>p.sub{color:var(--muted);margin:.25rem 0 1rem}
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:1.1rem}
+.trays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.tray{border-radius:12px;padding:.7rem .6rem .8rem;min-height:11.5rem;display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.tray h3{font-size:1rem}
+.tray .count{font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1}
+.tray .val{font-size:.85rem;color:var(--muted)}
+.t-h{background:var(--hun-soft);color:var(--hun)}.t-t{background:var(--ten-soft);color:var(--ten)}.t-o{background:var(--one-soft);color:var(--one)}
+.pile{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:flex-start;min-height:4.4rem}
+.b100{width:34px;height:34px;border:2px solid var(--hun);background:repeating-linear-gradient(0deg,transparent 0 2.6px,var(--hun-soft) 2.6px 3.4px),var(--surface);border-radius:4px}
+.b10{width:11px;height:34px;border:2px solid var(--ten);background:repeating-linear-gradient(0deg,transparent 0 2.6px,var(--ten-soft) 2.6px 3.4px),var(--surface);border-radius:3px}
+.b1{width:9px;height:9px;border-radius:50%;background:var(--one);margin:3px}
+.pile .pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pile .pop{animation:none}}
+.say{margin-top:.8rem;border-radius:12px;padding:.8rem 1rem;background:var(--bg);border:1.5px dashed var(--line);min-height:3.6rem}
+.stage-label{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.04em;padding:.15rem .6rem;border-radius:999px;background:var(--hun);color:var(--bg);margin-bottom:.35rem}
+.eq{font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,5vw,2rem);color:var(--hun)}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem;align-items:center}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:.55rem 1.1rem;cursor:pointer;background:var(--hun);color:var(--bg)}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.alt{background:var(--good);color:var(--bg)}
+button:disabled{opacity:.45;cursor:default}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--hun)}
+.note{margin-top:.8rem;font-size:.95rem;color:var(--muted)}
+.note b{color:var(--ink)}
+/* game */
+.setup{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1rem}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border-radius:0;background:var(--surface);color:var(--ink);padding:.4rem .9rem}
+.seg button[aria-pressed="true"]{background:var(--hun);color:var(--bg)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem;margin-bottom:1rem}
+.team{border:1.5px solid var(--line);border-radius:12px;padding:.5rem .8rem;background:var(--surface)}
+.team.on{border-color:var(--hun);background:var(--hun-soft)}
+.team b{display:block;font-size:.85rem}.team span{font-family:var(--display);font-size:1.7rem;font-weight:800;line-height:1.1}
+.target{text-align:center;margin:.2rem 0 1rem}
+.target small{display:block;color:var(--muted)}
+.target .num{font-family:var(--display);font-weight:800;font-size:clamp(3rem,14vw,5rem);line-height:1.05;letter-spacing:.02em}
+.adj{display:flex;gap:.4rem;margin-top:auto}
+.adj button{width:2.6rem;height:2.6rem;padding:0;font-size:1.4rem;border-radius:50%;background:var(--surface);color:var(--ink);border:1.5px solid currentColor}
+.t-h .adj button{color:var(--hun)}.t-t .adj button{color:var(--ten)}.t-o .adj button{color:var(--one)}
+.now{text-align:center;margin-top:.9rem;font-size:1.05rem}
+.now b{font-family:var(--display);font-size:1.5rem}
+.msg{margin-top:.8rem;border-radius:12px;padding:.7rem 1rem;font-weight:500}
+.msg.ok{background:var(--good-soft);color:var(--good)}.msg.no{background:var(--bad-soft);color:var(--bad)}.msg.info{background:var(--ten-soft);color:var(--ten)}
+.ways{margin:.5rem 0 0;padding-left:1.2rem;color:var(--ink)}
+.act{margin-top:.8rem}
+.opts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.opts button{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);min-width:4.5rem;font-size:1.1rem}
+.fill{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-family:var(--display);font-weight:700;font-size:1.25rem;margin-top:.5rem}
+.fill input{width:5.2rem;font:inherit;padding:.35rem .5rem;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:center}
+.fill input:focus-visible{outline:3px solid var(--ten);outline-offset:1px}
+.order{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.9rem}
+.order input{width:6.5rem;font:inherit;padding:.4rem .6rem;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.spacer{flex:1}
+/* teacher */
+.steps{counter-reset:s;display:grid;gap:.7rem;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:.7rem}
+.steps li::before{content:counter(s);width:2rem;height:2rem;border-radius:50%;background:var(--hun-soft);color:var(--hun);display:grid;place-items:center;font-family:var(--display);font-weight:800}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}
+.two .panel h3{font-size:1.05rem;margin-bottom:.3rem}
+.two ul{margin:0;padding-left:1.1rem}
+footer{margin-top:2.5rem;color:var(--muted);font-size:.85rem}
+@media (max-width:420px){.tray{padding:.5rem .3rem}.b100{width:28px;height:28px}.b10{height:28px}}
+</style>
+</head><body>
+<div class="wrap"><div style="max-width:46rem;margin:0 auto .4rem"><a href="./" style="font-size:.9rem;color:#6d5bd0;text-decoration:none">← എല്ലാ പ്രവർത്തനങ്ങൾ</a></div>
+<header class="top">
+  <div class="eyebrow">ക്ലാസ് 3 · യൂണിറ്റ് 3 · ആയിരം... ആയിരം...</div>
+  <h1>ഈർക്കിൽ ചന്ത</h1>
+  <p class="lede">നൂറുകളും പത്തുകളും ഒന്നുകളുമായി സംഖ്യകളെ പൊളിച്ചും പണിതും പഠിക്കാനുള്ള രണ്ട് പ്രവർത്തനങ്ങൾ. ആദ്യം ചന്തയിൽ വാങ്ങി ഓരോ ഘട്ടവും ചെയ്തുനോക്കാം; പിന്നെ ടീമുകളായി കളിക്കാം. സംഖ്യകൾ തനിയെ മാറിമാറി വരും.</p>
+  <nav class="tabs" aria-label="ഭാഗങ്ങൾ"><a href="#demo">1 · ചന്തയിൽ വാങ്ങാം</a><a href="#play">2 · ടീം കളി</a><a href="#teacher">അധ്യാപകർക്ക്</a></nav>
+</header>
+
+<section id="demo">
+  <h2>പ്രവർത്തനം 1 · ചന്തയിൽ വാങ്ങാം</h2>
+  <p class="sub">ഉപഭോക്താവിന് കുറേ ഈർക്കിൽ വേണം. കെട്ടുകൾ എടുക്കുക, പറയുക, ചോദ്യത്തിന് ഉത്തരം തിരഞ്ഞെടുക്കുക, വരയ്ക്കുക, എഴുതുക. ഓരോ തവണയും പുതിയ സംഖ്യ തനിയെ വരും.</p>
+  <div class="panel">
+    <div class="order">
+      <div class="seg" role="group" aria-label="അക്കങ്ങളുടെ എണ്ണം" id="digSeg">
+        <button type="button" aria-pressed="false" data-d="2">2 അക്കം</button><button type="button" aria-pressed="true" data-d="3">3 അക്കം</button>
+      </div>
+      <button class="alt" id="newOrder" type="button">പുതിയ സംഖ്യ (തനിയെ)</button>
+      <span class="spacer"></span>
+      <label for="ownNum" style="font-size:.9rem;color:var(--muted)">സ്വന്തം സംഖ്യ</label>
+      <input id="ownNum" type="number" min="1" max="999" inputmode="numeric" placeholder="1–999">
+      <button class="ghost" id="useOwn" type="button">എടുക്കുക</button>
+    </div>
+    <div class="target"><small>ഉപഭോക്താവിന് വേണ്ട ഈർക്കിൽ</small><div class="num" id="demoTarget">000</div></div>
+    <div class="trays" id="demoTrays" aria-live="polite"></div>
+    <div class="say" id="demoSay"></div>
+    <div class="act" id="demoAct"></div>
+    <div class="controls">
+      <button class="ghost" id="dPrev" type="button">പിന്നോട്ട്</button>
+      <button id="dNext" type="button">അടുത്തത്</button>
+      <button class="alt" id="dAuto" type="button">സ്വയം ഓടിക്കുക</button>
+      <div class="dots" id="dDots" aria-hidden="true"></div>
+    </div>
+    <p class="note" id="demoNote"></p>
+  </div>
+</section>
+
+<section id="play">
+  <h2>പ്രവർത്തനം 2 · ടീം കളി</h2>
+  <p class="sub">ക്ലാസ് ടീമുകളായി തിരിയുക. പ്രൊജക്ടറിലോ ഫോണിലോ ഈ പേജ് കാണിച്ച്, ഓരോ ടീമും ഊഴമനുസരിച്ച് ലക്ഷ്യസംഖ്യ ഉണ്ടാക്കട്ടെ.</p>
+  <div class="panel">
+    <div class="setup">
+      <span>ടീമുകൾ</span>
+      <div class="seg" role="group" aria-label="ടീമുകളുടെ എണ്ണം" id="teamSeg">
+        <button type="button" aria-pressed="false" data-n="2">2</button><button type="button" aria-pressed="true" data-n="3">3</button><button type="button" aria-pressed="false" data-n="4">4</button>
+      </div>
+      <button class="ghost" id="newGame" type="button">പുതിയ കളി</button>
+    </div>
+    <div class="score" id="score"></div>
+    <div class="target"><small id="whoTurn"></small><div class="num" id="target">000</div></div>
+    <div class="trays" id="gameTrays"></div>
+    <div class="now" id="now"></div>
+    <div class="controls">
+      <button id="check" type="button">ശരിയാണോ?</button>
+      <button class="ghost" id="clear" type="button">എല്ലാം മാറ്റുക</button>
+      <button class="ghost" id="skip" type="button">മറ്റൊരു സംഖ്യ</button>
+      <button class="alt" id="another" type="button" hidden>വേറൊരു വഴി (+1)</button>
+      <button class="alt" id="nextTurn" type="button" hidden>അടുത്ത ടീം</button>
+    </div>
+    <div id="msg" aria-live="polite"></div>
+  </div>
+  <p class="note"><b>നിയമം:</b> ഒരു ടീം ലക്ഷ്യസംഖ്യ ശരിയായി ഉണ്ടാക്കിയാൽ 1 പോയിന്റ്. അതേ സംഖ്യ <b>വ്യത്യസ്തമായ മറ്റൊരു വഴിയിൽ</b> ഉണ്ടാക്കിയാൽ ഓരോ പുതിയ വഴിക്കും ഒരു പോയിന്റ് കൂടി. ഒരു നൂറിന് പകരം 10 പത്തുകൾ, ഒരു പത്തിന് പകരം 10 ഒന്നുകൾ വയ്ക്കാം.</p>
+</section>
+
+<section id="teacher">
+  <h2>അധ്യാപകർക്ക്</h2>
+  <p class="sub">യഥാർഥ ഈർക്കിലുകൾ ഉപയോഗിച്ചുള്ള ക്ലാസ് പ്രവർത്തനത്തിന്റെ ഒരു ചെറു മാതൃകയാണ് ഈ പേജ്. കുട്ടികളുടെ കൈകൊണ്ടുള്ള അനുഭവത്തിന് പകരമല്ല ഇത്.</p>
+  <div class="panel">
+  <ol class="steps">
+    <li><div><b>ആദ്യം കൈകൊണ്ട്.</b> ഓരോ സംഘത്തിനും 150 ഈർക്കിൽ, റബ്ബർബാൻഡ്, “നൂറ് – പത്ത് – ഒന്ന്” എന്ന് ലേബൽ ചെയ്ത മൂന്ന് പ്ലേറ്റുകൾ.</div></li>
+    <li><div><b>പത്തിന്റെ കെട്ടുകൾ.</b> എണ്ണൽ എളുപ്പമാക്കാൻ എന്തു ചെയ്യാം എന്ന് കുട്ടികൾ കണ്ടെത്തട്ടെ. പത്ത് കെട്ടുകൾ ചേർത്ത് ഒരു നൂറ്.</div></li>
+    <li><div><b>ചന്ത കളി.</b> ഒരു കുട്ടി കടക്കാരൻ, മറ്റൊരാൾ ഉപഭോക്താവ്. “37 ഈർക്കിൽ വേണം” എന്ന് പറഞ്ഞാൽ 3 കെട്ടും 7 ഒറ്റയും.</div></li>
+    <li><div><b>പറയുക, വരയ്ക്കുക, എഴുതുക.</b> പ്ലേറ്റുകൾ നോക്കി സ്വന്തം വാക്കിൽ പറയുക; ചതുരം, വര, കുത്ത് എന്നിങ്ങനെ വരയ്ക്കുക; 346 = 300 + 40 + 6 എന്ന് എഴുതുക.</div></li>
+    <li><div><b>ഈ പേജിൽ പ്രവർത്തനം 1.</b> പുതിയ സംഖ്യകൾ തനിയെ വരും; കുട്ടികൾ ഓരോ ഘട്ടവും ചെയ്തുനോക്കട്ടെ. പിന്നെ പ്രവർത്തനം 2 ടീം മത്സരമായി കളിക്കാം.</div></li>
+  </ol>
+  </div>
+  <div class="two" style="margin-top:.8rem">
+    <div class="panel"><h3>നിരീക്ഷിക്കേണ്ടത്</h3><ul><li>ഓരോ അക്കത്തിന്റെ വില കുട്ടി പറയുന്നുണ്ടോ (4 എന്നാൽ 40)?</li><li>ഒരേ സംഖ്യ വ്യത്യസ്ത വഴികളിൽ ഉണ്ടാക്കാൻ കഴിയുന്നുണ്ടോ?</li><li>ഒഴിഞ്ഞ പ്ലേറ്റിന്റെ അർഥം (പൂജ്യം) മനസ്സിലാക്കിയോ?</li></ul></div>
+    <div class="panel"><h3>ചോദിക്കാവുന്നത്</h3><ul><li>“ഈ വഴിയിലും സംഖ്യ ഒന്നുതന്നെയോ? എങ്ങനെ ഉറപ്പിച്ചു?”</li><li>“ഏറ്റവും കുറച്ച് കെട്ടുകളിൽ 346 ഉണ്ടാക്കുന്നത് എങ്ങനെ?”</li><li>“805-ൽ പത്തിന്റെ കെട്ട് ഉണ്ടോ?”</li></ul></div>
+  </div>
+  <footer>ഗണിതപഠന സമീപനം · ക്ലാസ് 3 അധ്യാപക മാനുവലിലെ പ്രവർത്തനം 1–3.</footer>
+</section>
+</div>
+<script>
+(function(){
+function pile(cls,n){var s='';for(var i=0;i<n;i++)s+='<span class="'+cls+'"></span>';return s}
+function trays(el,h,t,o,adj,anim){
+  var d=[['t-h','നൂറുകൾ','b100',h,100,'h'],['t-t','പത്തുകൾ','b10',t,10,'t'],['t-o','ഒന്നുകൾ','b1',o,1,'o']];
+  el.innerHTML=d.map(function(x){return '<div class="tray '+x[0]+'"><h3>'+x[1]+'</h3><div class="count">'+x[3]+'</div><div class="pile">'+pile(x[2]+(anim&&anim===x[5]?' pop':''),x[3])+'</div><div class="val">= '+(x[3]*x[4])+'</div>'+
+   (adj?'<div class="adj"><button type="button" data-k="'+x[5]+'" data-d="-1" aria-label="'+x[1]+' കുറയ്ക്കുക">−</button><button type="button" data-k="'+x[5]+'" data-d="1" aria-label="'+x[1]+' കൂട്ടുക">+</button></div>':'')+'</div>'}).join('');
+}
+/* ---------- demo (activity 1) ---------- */
+var D={N:0,h:0,t:0,o:0,i:0,digits:3,quiz:null};
+var timer=null,dEl=document.getElementById('demoTrays'),dSay=document.getElementById('demoSay'),dNote=document.getElementById('demoNote'),dDots=document.getElementById('dDots'),dAct=document.getElementById('demoAct');
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),x=a[i];a[i]=a[j];a[j]=x}return a}
+function pickNumber(){
+  if(D.digits===2)return rnd(11,99);
+  var h=rnd(1,9),t=rnd(0,9),o=rnd(0,9),r=Math.random();
+  if(r<.25)t=0;else if(r<.4)o=0;
+  return h*100+t*10+o;
+}
+function setNumber(n){D.N=n;D.h=Math.floor(n/100);D.t=Math.floor(n/10)%10;D.o=n%10;D.i=0;D.quiz=null;stopAuto();buildSteps();drawDemo()}
+var steps=[];
+function part(n,unit){return n+' '+unit}
+function buildSteps(){
+  var h=D.h,t=D.t,o=D.o,N=D.N;steps=[];
+  steps.push({v:[0,0,0],st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'ഉപഭോക്താവ്: “എനിക്ക് <b>'+N+'</b> ഈർക്കിൽ വേണം.”',note:'<b>ചോദിക്കാം:</b> '+N+' ഈർക്കിൽ ഒന്നൊന്നായി എണ്ണുന്നതിനു പകരം എളുപ്പമാക്കാൻ എന്തു ചെയ്യാം?'});
+  if(h>0)steps.push({v:[h,0,0],a:'h',st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'കടക്കാരൻ ആദ്യം <b>നൂറിന്റെ കെട്ടുകൾ</b> എടുക്കുന്നു: '+h+' എണ്ണം.',note:'<b>ചോദിക്കാം:</b> ഒരു നൂറ് കെട്ടിൽ എത്ര പത്തിന്റെ കെട്ടുണ്ട്?'});
+  else steps.push({v:[0,0,0],st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'ഈ സംഖ്യയിൽ <b>നൂറിന്റെ കെട്ട് വേണ്ട</b> (0).',note:'<b>ചോദിക്കാം:</b> '+N+' നൂറിനെക്കാൾ വലുതോ ചെറുതോ?'});
+  if(t>0)steps.push({v:[h,t,0],a:'t',st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'പിന്നെ <b>പത്തിന്റെ കെട്ടുകൾ</b>: '+t+' എണ്ണം.',note:'<b>ശ്രദ്ധിക്കാം:</b> '+t+' കെട്ടുകൾ എന്നാൽ '+(t*10)+' ഈർക്കിൽ എന്ന് കുട്ടി പറയുന്നുണ്ടോ?'});
+  else steps.push({v:[h,0,0],st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'<b>പത്തിന്റെ കെട്ട് ഇല്ല</b> (0). ആ പ്ലേറ്റ് ഒഴിഞ്ഞുകിടക്കും.',note:'<b>ചോദിക്കാം:</b> ഒഴിഞ്ഞ പ്ലേറ്റ് ഏത് അക്കത്തെ സൂചിപ്പിക്കുന്നു? (പൂജ്യം)'});
+  if(o>0)steps.push({v:[h,t,o],a:'o',st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'ബാക്കി <b>ഒറ്റ ഈർക്കിൽ</b>: '+o+' എണ്ണം.',note:'<b>ചോദിക്കാം:</b> ഒരു കെട്ടും ഇല്ലാത്ത ഈർക്കിലുകളെ എന്തു വിളിക്കും?'});
+  else steps.push({v:[h,t,0],st:'ഘട്ടം 1 · മൂർത്താനുഭവം',say:'<b>ഒറ്റ ഈർക്കിൽ ഇല്ല</b> (0). എല്ലാം കെട്ടുകളായി.',note:'<b>ചോദിക്കാം:</b> ഒന്നുകളുടെ പ്ലേറ്റ് ഒഴിഞ്ഞാൽ സംഖ്യയുടെ അവസാന അക്കം എന്താകും?'});
+  function w(n,u){return n>0?'<b>'+n+'</b> '+u:'<b>പൂജ്യം</b> '+u}
+  var parts=[];if(h>0)parts.push(w(h,'നൂറ്'));if(t>0||h===0)parts.push(w(t,'പത്ത്'));parts.push(w(o,'ഒന്ന്'));
+  steps.push({v:[h,t,o],st:'ഘട്ടം 2 · ഭാഷ',say:'കുട്ടി സ്വന്തം വാക്കിൽ പറയുന്നു: “'+parts.join(' ')+'.”',note:'<b>ശ്രദ്ധിക്കാം:</b> ഭാഷാഘട്ടം ഒഴിവാക്കരുത്. പറയാൻ കഴിയുമ്പോഴേ ചിഹ്നത്തിന് അർഥം കിട്ടൂ.'});
+  // quiz
+  var place=t>0?10:(h>0?100:1),dg=place===10?t:(place===100?h:o),cor=dg*place;
+  var pool=[cor,dg,cor*10,place===100?dg*10:dg*100];var u=[];pool.forEach(function(x){if(u.indexOf(x)<0)u.push(x)});
+  var opts=shuffle(u.filter(function(x){return x!==cor}).slice(0,2).concat([cor]));
+  var unit=place===100?'നൂറുകൾ':(place===10?'പത്തുകൾ':'ഒന്നുകൾ');
+  steps.push({v:[h,t,o],st:'ഘട്ടം 2 · ഭാഷ',say:'ചോദ്യം: <b>'+dg+' '+unit+'</b> എന്നാൽ എത്ര ഈർക്കിൽ?',quiz:{opts:opts,cor:cor,dg:dg,place:place},note:'<b>ശ്രദ്ധിക്കാം:</b> “'+dg+'” എന്ന അക്കത്തിന്റെ വില അതിന്റെ സ്ഥാനമനുസരിച്ച് മാറുന്നു.'});
+  steps.push({v:[h,t,o],st:'ഘട്ടം 3 · ചിത്രം',say:'ഇനി നോട്ട്ബുക്കിൽ വരയ്ക്കുക: നൂറിന് <b>ചതുരം</b>, പത്തിന് <b>വര</b>, ഒന്നിന് <b>കുത്ത്</b>. മുകളിലെ ചിത്രം നോക്കി വരച്ചുനോക്കൂ.',note:'<b>ശ്രദ്ധിക്കാം:</b> ചിത്രത്തിൽ തെറ്റിയ കുട്ടികളെ വീണ്ടും ഈർക്കിലിലേക്ക് മടക്കുക.'});
+  steps.push({v:[h,t,o],st:'ഘട്ടം 4 · ചിഹ്നം',say:'ഇനി എഴുതൂ: <b>'+N+'</b> എന്ന സംഖ്യയെ നൂറുകളും പത്തുകളും ഒന്നുകളുമായി പിരിച്ചെഴുതുക.',fill:true,note:'<b>ചോദിക്കാം:</b> '+(h>0?(o*100+t*10+h)+' ഉം '+N+' ഉം ഒരേ അക്കങ്ങളാണ്. സംഖ്യ ഒന്നാണോ? എന്തുകൊണ്ട്?':'ഒന്നുകളും പത്തുകളും മാറ്റിവച്ചാൽ സംഖ്യ ഒന്നുതന്നെയോ?')});
+  dDots.innerHTML=steps.map(function(){return '<i></i>'}).join('');
+}
+function drawDemo(){
+  document.getElementById('demoTarget').textContent=D.N;
+  var s=steps[D.i];trays(dEl,s.v[0],s.v[1],s.v[2],false,s.a);
+  dSay.innerHTML='<span class="stage-label">'+s.st+'</span><div>'+s.say+'</div>';dNote.innerHTML=s.note;dAct.innerHTML='';
+  if(s.quiz){
+    var q=s.quiz;dAct.innerHTML='<div class="opts">'+q.opts.map(function(x){return '<button type="button" data-v="'+x+'">'+x+'</button>'}).join('')+'</div><div id="qfb" aria-live="polite"></div>';
+    dAct.querySelector('.opts').onclick=function(e){var b=e.target.closest('button');if(!b)return;var v=+b.getAttribute('data-v');
+      document.getElementById('qfb').innerHTML=v===q.cor?'<div class="msg ok">ശരി! '+q.dg+' × '+q.place+' = '+q.cor+'. ഈ അക്കത്തിന്റെ വില '+q.cor+' ആണ്.</div>':'<div class="msg no">'+v+' അല്ല. ട്രേയിലെ കെട്ടുകൾ നോക്കി എണ്ണിനോക്കൂ.</div>'};
+  }
+  if(s.fill){
+    var fields=[];if(D.h>0)fields.push(['fh',D.h*100]);if(D.t>0||D.h>0)fields.push(['ft',D.t*10]);fields.push(['fo',D.o]);
+    dAct.innerHTML='<div class="fill"><span>'+D.N+' =</span>'+fields.map(function(f,i){return (i?'<span>+</span>':'')+'<input type="number" inputmode="numeric" id="'+f[0]+'" aria-label="മൂല്യം '+(i+1)+'">'}).join('')+'</div><div class="controls"><button type="button" id="fchk">പരിശോധിക്കൂ</button><button type="button" class="alt" id="fnew" hidden>പുതിയ സംഖ്യ</button></div><div id="ffb" aria-live="polite"></div>';
+    document.getElementById('fchk').onclick=function(){
+      var ok=fields.every(function(f){var v=document.getElementById(f[0]).value;return v!==''&&+v===f[1]});
+      var all=fields.every(function(f){return document.getElementById(f[0]).value!==''});
+      document.getElementById('ffb').innerHTML=ok?'<div class="msg ok">ശരി! '+D.N+' = '+fields.map(function(f){return f[1]}).join(' + ')+'. മിടുക്കർ!</div>':'<div class="msg no">'+(all?'ഒന്നുകൂടി നോക്കൂ. ഓരോ സ്ഥാനത്തിന്റെയും വില (നൂറുകൾ × 100, പത്തുകൾ × 10) എഴുതണം.':'എല്ലാ കളവും പൂരിപ്പിക്കൂ.')+'</div>';
+      if(ok)document.getElementById('fnew').hidden=false};
+    document.getElementById('fnew').onclick=function(){setNumber(pickNumber())};
+  }
+  Array.prototype.forEach.call(dDots.children,function(e,i){e.className=i===D.i?'on':''});
+  document.getElementById('dPrev').disabled=D.i===0;document.getElementById('dNext').disabled=D.i===steps.length-1;
+}
+function stopAuto(){if(timer){clearInterval(timer);timer=null}document.getElementById('dAuto').textContent='സ്വയം ഓടിക്കുക'}
+document.getElementById('dPrev').onclick=function(){stopAuto();if(D.i>0){D.i--;drawDemo()}};
+document.getElementById('dNext').onclick=function(){stopAuto();if(D.i<steps.length-1){D.i++;drawDemo()}};
+document.getElementById('dAuto').onclick=function(){
+  if(timer){stopAuto();return}
+  if(D.i>=steps.length-1||steps[D.i].quiz||steps[D.i].fill){D.i=0}
+  drawDemo();document.getElementById('dAuto').textContent='നിർത്തുക';
+  timer=setInterval(function(){var nx=steps[D.i+1];if(!nx){stopAuto();return}D.i++;drawDemo();if(nx.quiz||nx.fill)stopAuto()},3000);
+};
+document.getElementById('newOrder').onclick=function(){setNumber(pickNumber())};
+document.getElementById('useOwn').onclick=function(){var v=parseInt(document.getElementById('ownNum').value,10);if(v>=1&&v<=999)setNumber(v);else document.getElementById('demoNote').innerHTML='<b>1 മുതൽ 999 വരെയുള്ള ഒരു സംഖ്യ നൽകൂ.</b>'};
+Array.prototype.forEach.call(document.querySelectorAll('#digSeg button'),function(b){b.onclick=function(){
+  Array.prototype.forEach.call(document.querySelectorAll('#digSeg button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  D.digits=+b.getAttribute('data-d');setNumber(pickNumber())}});
+setNumber(pickNumber());
+/* ---------- game ---------- */
+var G={n:3,scores:[],turn:0,target:0,h:0,t:0,o:0,done:false,ways:[]};
+var gEl=document.getElementById('gameTrays');
+function newTarget(){
+  var h=rnd(1,9),t=rnd(0,9),o=rnd(0,9),r=Math.random();
+  if(r<.25)t=0;else if(r<.4)o=0;
+  return h*100+t*10+o;
+}
+function val(){return G.h*100+G.t*10+G.o}
+function scoreboard(){
+  document.getElementById('score').innerHTML=G.scores.map(function(s,i){return '<div class="team'+(i===G.turn?' on':'')+'"><b>ടീം '+(i+1)+'</b><span>'+s+'</span></div>'}).join('');
+  document.getElementById('whoTurn').textContent='ടീം '+(G.turn+1)+'-ന്റെ ഊഴം: ഈ സംഖ്യ ഉണ്ടാക്കൂ';
+}
+function drawGame(anim){
+  trays(gEl,G.h,G.t,G.o,!G.done,anim);
+  document.getElementById('now').innerHTML='ഇപ്പോൾ ഉണ്ടാക്കിയത്: <b>'+val()+'</b>';
+}
+function startTurn(){
+  G.target=newTarget();G.h=G.t=G.o=0;G.done=false;G.ways=[];
+  document.getElementById('target').textContent=G.target;
+  document.getElementById('msg').innerHTML='';
+  ['another','nextTurn'].forEach(function(id){document.getElementById(id).hidden=true});
+  document.getElementById('check').disabled=false;document.getElementById('clear').disabled=false;
+  scoreboard();drawGame();
+}
+function newGame(){G.scores=[];for(var i=0;i<G.n;i++)G.scores.push(0);G.turn=0;startTurn()}
+function msg(c,t){document.getElementById('msg').innerHTML='<div class="msg '+c+'">'+t+'</div>'}
+function wayText(w){return w[0]+' നൂറ് + '+w[1]+' പത്ത് + '+w[2]+' ഒന്ന്'}
+gEl.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-k]');if(!b||G.done)return;
+  var k=b.getAttribute('data-k'),d=+b.getAttribute('data-d'),max={h:9,t:30,o:30};
+  G[k]=Math.min(max[k],Math.max(0,G[k]+d));
+  document.getElementById('msg').innerHTML='';drawGame(d>0?k:null);
+});
+document.getElementById('clear').onclick=function(){G.h=G.t=G.o=0;document.getElementById('msg').innerHTML='';drawGame()};
+document.getElementById('check').onclick=function(){
+  if(val()!==G.target){
+    var diff=G.target-val();
+    msg('no','ഇപ്പോൾ '+val()+' ആണ്; ലക്ഷ്യം '+G.target+'. '+(diff>0?'ഇനിയും '+diff+' വേണം.':(-diff)+' കൂടുതലാണ്.')+' ടീം ചർച്ച ചെയ്ത് മാറ്റിനോക്കൂ.');return;
+  }
+  var w=[G.h,G.t,G.o],key=w.join('-');
+  if(G.ways.some(function(x){return x.join('-')===key})){msg('info','ഈ വഴി നേരത്തേ ഉപയോഗിച്ചു. വ്യത്യസ്തമായ ഒരു വഴി കണ്ടെത്തൂ.');return}
+  G.ways.push(w);G.scores[G.turn]++;scoreboard();
+  var first=G.ways.length===1;
+  document.getElementById('msg').innerHTML='<div class="msg ok">'+(first?'ശരി! '+G.target+' = '+wayText(w)+'. ടീമിന് 1 പോയിന്റ്.':'പുതിയ വഴി! '+wayText(w)+'. +1 പോയിന്റ്.')+'<ol class="ways">'+G.ways.map(function(x){return '<li>'+wayText(x)+'</li>'}).join('')+'</ol></div>';
+  document.getElementById('another').hidden=false;document.getElementById('nextTurn').hidden=false;
+};
+document.getElementById('another').onclick=function(){G.h=G.t=G.o=0;drawGame();document.getElementById('another').hidden=true;document.getElementById('nextTurn').hidden=true;
+  var m=document.querySelector('#msg .msg');if(m)m.insertAdjacentHTML('beforeend','<div>ഇനി അതേ സംഖ്യ മറ്റൊരു വഴിയിൽ ഉണ്ടാക്കൂ.</div>')};
+document.getElementById('nextTurn').onclick=function(){G.turn=(G.turn+1)%G.n;startTurn()};
+document.getElementById('skip').onclick=function(){G.target=newTarget();G.h=G.t=G.o=0;G.ways=[];document.getElementById('target').textContent=G.target;document.getElementById('msg').innerHTML='';['another','nextTurn'].forEach(function(id){document.getElementById(id).hidden=true});drawGame()};
+document.getElementById('newGame').onclick=newGame;
+Array.prototype.forEach.call(document.querySelectorAll('#teamSeg button'),function(b){b.onclick=function(){
+  Array.prototype.forEach.call(document.querySelectorAll('#teamSeg button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  G.n=+b.getAttribute('data-n');newGame()}});
+newGame();
+})();
+</script>
+
+</body></html>
