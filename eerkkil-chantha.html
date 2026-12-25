@@ -152,8 +152,7 @@ footer{margin-top:1.4rem;color:var(--muted);font-size:.85rem}
 #pile i{width:14px;height:42px;display:grid;place-items:center}
 #pile i::after{content:"";width:4px;height:40px;border-radius:3px;background:var(--wood);transform:translateY(var(--y)) rotate(var(--r))}
 #pile i.on::after{background:#c0392b;transform:scaleY(1.1)}
-#pile.rest{cursor:default}
-.made{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.made{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.5rem}
 .mbox h3{font-size:.95rem}.mbox{border-radius:16px;padding:.4rem .3rem .6rem;text-align:center;min-height:120px}
 .mbox>div{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
 .mbox b{display:block;border-radius:4px;background:repeating-linear-gradient(90deg,var(--wood) 0 2px,var(--wood-l) 2px 4px);position:relative}
@@ -283,7 +282,7 @@ function drawHeap(){
   $('hSay').innerHTML=tell();
   $('mh').innerHTML=bundle('big',H.h);$('mt').innerHTML=bundle('tie',H.t);$('mo').innerHTML=ready()?bundle('one',H.loose):'';
   $('tie10').hidden=!(H.h+H.t>0&&H.loose>=10&&H.t<10);$('tie100').hidden=H.t<10;
-  pile.hidden=H.loose===0;pile.classList.toggle('rest',ready());
+  pile.hidden=ready();document.querySelector('.made .t-h').hidden=H.N<100;
   if(ready()&&!$('write').firstChild&&!H.done)askCount()}
 function tie(){var el=pile.children;for(var i=0;i<10;i++){var x=pile.querySelector('i.on')||el[el.length-1];pile.removeChild(x)}
   H.loose-=10;H.t++;H.sel=0;drawHeap();bump($('mt').lastChild)}
@@ -293,9 +292,9 @@ pile.onclick=function(e){if(H.t>=10||ready())return;
 $('tie10').onclick=function(){if(H.loose>=10&&H.t<10)tie()};
 $('tie100').onclick=function(){if(H.t<10)return;H.t-=10;H.h++;drawHeap();bump($('mh').lastChild);confetti($('mh'))};
 function askCount(){
-  $('write').innerHTML='<div class="fill">'+['നൂറ്','പത്ത്','ഒന്ന്'].map(function(n){return '<label><input type="number" inputmode="numeric" aria-label="'+n+'">'+n+'</label>'}).join('')+'</div><div class="controls"><button type="button" id="fchk">ശരിയാണോ?</button></div>';
+  $('write').innerHTML='<div class="fill">'+['നൂറ്','പത്ത്','ഒന്ന്'].slice(H.N<100?1:0).map(function(n){return '<label><input type="number" inputmode="numeric" aria-label="'+n+'">'+n+'</label>'}).join('')+'</div><div class="controls"><button type="button" id="fchk">ശരിയാണോ?</button></div>';
   $('fchk').onclick=function(){if(H.done)return;
-    var want=[H.h,H.t,H.loose],f=$('write').querySelectorAll('input');
+    var want=[H.h,H.t,H.loose].slice(H.N<100?1:0),f=$('write').querySelectorAll('input');
     var ok=want.every(function(v,i){return f[i].value!==''&&+f[i].value===v});
     if(ok){H.done=true;this.hidden=true;$('hSay').innerHTML=tell();
       var parts=[];if(H.h)parts.push(H.h*100);parts.push(H.t*10,H.loose);
