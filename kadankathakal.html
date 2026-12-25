@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ml"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>സംഖ്യാ കടങ്കഥകൾ</title>
+<meta name="description" content="Class 3 place value in Malayalam: solve number riddles and make the biggest and smallest number from three digit cards.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap">
+<style>
+/* Purple, blue and orange always mean hundreds, tens and ones. Green is for actions. */
+:root{--bg:#e9f3ef;--surface:#fff;--ink:#14302a;--muted:#4f6b64;--line:#cfe0d9;
+--act:#0b7a66;--act-d:#07594a;--on-act:#fff;--sun:#f7c03f;--sun-d:#cf951a;--on-sun:#3a2a00;
+--h:#7c3aed;--hs:#efe8ff;--t:#2563eb;--ts:#e2ecff;--o:#c2500c;--os:#ffecd9;
+--good:#0b6b5a;--goods:#d8f3ea;--no:#a63a0a;--nos:#ffe9d6;--wood:#c08d52;--wood-l:#dcb07a;--wood-d:#8d6233;--shade:#0b3a3018;
+--display:'Anek Malayalam','Noto Sans Malayalam',system-ui,sans-serif;--body:'Noto Sans Malayalam','Anek Malayalam',system-ui,sans-serif;
+--spring:cubic-bezier(.3,1.5,.5,1)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1d1a;--surface:#162b27;--ink:#eaf6f2;--muted:#a2bdb5;--line:#2d4a43;
+--act:#43cdb0;--act-d:#1f8a74;--on-act:#05241d;--sun:#f7c03f;--sun-d:#a8780f;
+--h:#b79dff;--hs:#2d2752;--t:#86b3ff;--ts:#1b3152;--o:#ffa968;--os:#432a1a;
+--good:#7fe6cf;--goods:#17423a;--no:#ffb98a;--nos:#46291a;--wood:#94693a;--wood-l:#b98a55;--wood-d:#5f4122;--shade:#0005;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.65;min-height:100vh;min-height:100svh;
+padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:2rem;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.25;margin:0;text-wrap:balance}
+.topbar{display:flex;align-items:center;gap:.7rem;min-height:48px;margin-bottom:.5rem}
+.topbar h1{font-size:clamp(1.3rem,3.4vw,2rem);font-weight:800}
+.back{display:inline-flex;align-items:center;gap:.4rem;min-width:44px;height:44px;justify-content:center;padding:0 .7rem;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;flex:none}
+.back svg{transition:transform .2s}
+.kicker{color:var(--muted);font-size:.88rem;margin-left:auto;text-align:right}
+.panel{background:var(--surface);border-radius:20px;padding:clamp(.75rem,1.8vw,1.4rem);box-shadow:0 1px 0 var(--line),0 10px 30px -18px var(--shade)}
+button{font:inherit;font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.2;border:0;border-radius:14px;padding:.55rem 1.1rem;min-height:46px;background:var(--act);color:var(--on-act);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;box-shadow:0 4px 0 var(--act-d);transition:transform .1s,box-shadow .1s,filter .15s}
+button.alt{background:var(--sun);color:var(--on-sun);box-shadow:0 4px 0 var(--sun-d)}
+button.ghost{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line),0 4px 0 var(--line)}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--act-d)}
+button.alt:active:not(:disabled){box-shadow:0 1px 0 var(--sun-d)}
+button.ghost:active:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--line),0 1px 0 var(--line)}
+button:disabled{opacity:.4;cursor:default}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+input{font:inherit;font-size:max(16px,1.1rem);text-align:center;padding:.4rem .5rem;min-height:46px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus{border-color:var(--act)}
+.seg{display:flex;gap:4px;background:var(--bg);border-radius:16px;padding:4px}
+.seg button{flex:1;background:transparent;color:var(--muted);box-shadow:none;border-radius:12px;padding:.35rem .8rem;min-height:44px;transition:background .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--act);color:var(--on-act)}
+.seg button:active:not(:disabled){transform:none;box-shadow:none}
+.num{font-family:var(--display);font-weight:800;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.num i{display:inline-block;font-style:normal}
+.kidcard{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .9rem;padding:.6rem .9rem;border-radius:18px;font-weight:600}
+.kidcard>svg{width:84px;height:98px;flex:none}
+.kidcard>.body{flex:1;min-width:0}
+.kidcard .big{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1.2}
+.kidcard.ok{background:var(--goods);color:var(--good)}
+.kidcard.no{background:var(--nos);color:var(--no)}
+.msg.info{background:var(--ts);color:var(--t);border-radius:16px;padding:.7rem 1rem;font-weight:600}
+.arm{animation:clapL .42s ease-in-out infinite alternate}.arm.r{animation-name:clapR}
+@keyframes clapL{from{transform:rotate(-55deg)}to{transform:rotate(0)}}
+@keyframes clapR{from{transform:rotate(55deg)}to{transform:rotate(0)}}
+.scr{transform-origin:60px 100px;animation:scr .7s ease-in-out infinite alternate}.scr.r{animation-direction:alternate-reverse}
+@keyframes scr{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(2px)}}
+.wave{transform-origin:82px 98px;animation:wave .5s ease-in-out 5 alternate}
+@keyframes wave{from{transform:rotate(-8deg)}to{transform:rotate(16deg)}}
+.spark{transform-box:fill-box;transform-origin:center;animation:tw .6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.2;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.bit{position:fixed;z-index:60;pointer-events:none;left:0;top:0;width:10px;height:14px;border-radius:3px}
+@media (hover:hover){button:hover:not(:disabled){filter:brightness(1.06)}.back:hover svg{transform:translateX(-3px)}}
+.topbar h1{white-space:nowrap}
+@media (max-width:1000px){.kicker{display:none}}
+@media (max-width:699px),(max-height:520px){.back span{display:none}.topbar{min-height:44px;margin-bottom:.4rem}}
+@media (max-width:699px){.kidcard{padding:.4rem .7rem;font-size:.92rem;line-height:1.45}.kidcard>svg{width:58px;height:68px}.kidcard .big{font-size:1.08rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.wrap{max-width:760px}
+.panel{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr)}
+.ask{text-align:center}.ask small{display:block;color:var(--muted)}.ask .num{font-size:clamp(3.2rem,14vmin,6.5rem)}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem}.controls button{flex:1 1 9rem}
+#fb:empty{display:none}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.seg{background:var(--surface);margin-bottom:.7rem}
+.riddle{font-size:1.15rem;font-weight:600;background:var(--hs);color:var(--h);border-radius:18px;padding:1rem;text-align:center}
+.riddle div{margin:.15rem 0}
+.ans{display:flex;justify-content:center}.ans input{width:8rem;font-size:2rem;font-weight:800}
+.slots,.cards{display:flex;justify-content:center;gap:.6rem}
+.slots button,.cards button{width:74px;height:92px;padding:0;font-size:2.8rem}
+.slots button{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.cards button{background:var(--sun);color:var(--on-sun);box-shadow:0 5px 0 var(--sun-d)}
+.task{margin:0;text-align:center;font-weight:600;font-size:1.1rem}
+</style></head><body><div class="wrap">
+<header class="topbar"><a class="back" href="./" aria-label="എല്ലാ പ്രവർത്തനങ്ങൾ"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3L5 9l6 6"/></svg><span>എല്ലാ പ്രവർത്തനങ്ങൾ</span></a><h1>സംഖ്യാ കടങ്കഥകൾ</h1><div class="kicker">പ്രവർത്തനം 4</div></header>
+<main>
+<div class="seg" role="group" aria-label="കളി"><button type="button" id="m0" aria-pressed="true">കടങ്കഥ</button><button type="button" id="m1" aria-pressed="false">വലുതും ചെറുതും</button></div>
+<div class="panel">
+<div id="work"></div>
+<div id="fb" aria-live="polite"></div>
+<div class="controls"><button type="button" id="check">ശരിയാണോ?</button><button type="button" class="ghost" id="fresh">പുതിയത്</button></div>
+</div>
+</main></div>
+<script>
+(function(){
+/* ---------- shared look and motion helpers ---------- */
+var CALM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function move(el,frames,ms,opt){if(CALM||!el||!el.animate)return null;opt=opt||{};return el.animate(frames,{duration:ms,easing:opt.ease||'cubic-bezier(.3,1.5,.5,1)',delay:opt.delay||0,fill:opt.fill||'backwards'})}
+function shake(el){move(el,[0,-9,8,-6,4,0].map(function(x){return {transform:'translateX('+x+'px)'}}),380,{ease:'ease-out'})}
+function bump(el){move(el,[{transform:'scale(1.45)'},{transform:'scale(1)'}],320)}
+function showNum(el,v){v=String(v);if(el.textContent===v)return;
+  el.innerHTML=v.split('').map(function(c){return '<i>'+c+'</i>'}).join('');
+  Array.prototype.forEach.call(el.children,function(c,i){move(c,[{transform:'translateY(-60%) rotate(-10deg)',opacity:0},{transform:'none',opacity:1}],420,{delay:i*80})})}
+function confetti(el){if(CALM||!el||!el.animate)return;
+  var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=Math.min(innerHeight-40,Math.max(40,r.top+r.height/2)),cs=['#7c3aed','#2563eb','#f97316','#f7c03f','#10b981','#ec4899'];
+  for(var i=0;i<36;i++){(function(i){var b=document.createElement('div');b.className='bit';b.style.background=cs[i%6];if(i%3===0)b.style.borderRadius='50%';document.body.appendChild(b);
+    var a=Math.PI*(1.1+Math.random()*.8),d=120+Math.random()*220,dx=Math.cos(a)*d,dy=Math.sin(a)*d,s=Math.random()*720-360;
+    var an=b.animate([{transform:'translate('+x+'px,'+y+'px) scale(.4)',opacity:1},{transform:'translate('+(x+dx)+'px,'+(y+dy)+'px) rotate('+s/2+'deg)',opacity:1,offset:.4,easing:'ease-in'},{transform:'translate('+(x+dx*1.25)+'px,'+(y+dy+320)+'px) rotate('+s+'deg)',opacity:0}],{duration:1300+Math.random()*600,easing:'cubic-bezier(.1,.8,.3,1)'});
+    an.onfinish=function(){b.remove()}})(i)}}
+function kid(mode,girl){
+  if(girl===undefined)girl=Math.random()<.5;
+  var skin='#f1c27d',shirt=girl?'#ec4899':'#2563eb',sleeve=girl?'#f9a8d4':'#93c5fd',hair='#3b2a20',who=girl?'പെൺകുട്ടി':'ആൺകുട്ടി';
+  var hs=girl?'<circle cx="26" cy="38" r="9" fill="'+hair+'"/><circle cx="94" cy="38" r="9" fill="'+hair+'"/><path d="M30 38a30 30 0 0 1 60 0c-8-10-20-14-30-14s-22 4-30 14z" fill="'+hair+'"/><circle cx="26" cy="30" r="4" fill="#facc15"/><circle cx="94" cy="30" r="4" fill="#facc15"/>'
+    :'<path d="M30 40a30 30 0 0 1 60 0c-6-9-18-12-30-12s-24 3-30 12z" fill="'+hair+'"/>';
+  var open=function(l){return '<svg viewBox="0 0 120 140" role="img" aria-label="'+l+'">'};
+  var body='<rect x="34" y="82" width="52" height="52" rx="16" fill="'+shirt+'"/><circle cx="60" cy="48" r="28" fill="'+skin+'"/>'+hs;
+  var cheeks='<circle cx="43" cy="57" r="4.5" fill="#f87171" opacity=".45"/><circle cx="77" cy="57" r="4.5" fill="#f87171" opacity=".45"/>';
+  if(mode==='sad'){
+    var ar=function(sx,ex,hx,c){return '<g class="scr '+c+'"><path d="M'+sx+' 100 L'+ex+' 70 L'+hx+' 34" fill="none" stroke="'+sleeve+'" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+hx+'" cy="30" r="7.5" fill="'+skin+'"/></g>'};
+    return open('തലയിൽ കൈവച്ച '+who)+body+'<circle cx="50" cy="50" r="3.2" fill="#1d2433"/><circle cx="70" cy="50" r="3.2" fill="#1d2433"/><path d="M44 45l11-4M76 45l-11-4" stroke="#1d2433" stroke-width="2.4" stroke-linecap="round"/>'+cheeks
+      +'<path d="M50 64q10-6 20 0" fill="none" stroke="#7f1d1d" stroke-width="2.6" stroke-linecap="round"/><path d="M96 36c-5 8-6 11-6 14a6 6 0 0 0 12 0c0-3-1-6-6-14z" fill="#60a5fa"/>'+ar(38,12,34,'')+ar(82,108,86,'r')+'</svg>';
+  }
+  var face='<circle cx="50" cy="48" r="3.2" fill="#1d2433"/><circle cx="70" cy="48" r="3.2" fill="#1d2433"/>'+cheeks+'<path d="M48 58q12 13 24 0z" fill="#7f1d1d"/><path d="M52 60q8 5 16 0" fill="#fff" opacity=".9"/>';
+  if(mode==='hi')return open(who)+body+face
+    +'<path d="M38 98L26 118" stroke="'+sleeve+'" stroke-width="12" stroke-linecap="round"/><circle cx="25" cy="121" r="7.5" fill="'+skin+'"/>'
+    +'<g class="wave"><path d="M82 98L102 78" stroke="'+sleeve+'" stroke-width="12" stroke-linecap="round"/><circle cx="104" cy="75" r="7.5" fill="'+skin+'"/></g></svg>';
+  var arm=function(x,c,tx){return '<g class="arm '+c+'" style="transform-origin:'+x+'px 98px"><line x1="'+x+'" y1="98" x2="'+tx+'" y2="80" stroke="'+sleeve+'" stroke-width="12" stroke-linecap="round"/><circle cx="'+tx+'" cy="80" r="7.5" fill="'+skin+'"/></g>'};
+  return open('കൈയടിക്കുന്ന '+who)+'<path class="spark" d="M12 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#facc15"/><path class="spark" d="M104 8l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#fb923c" style="animation-delay:.25s"/>'+body+face+arm(38,'',56)+arm(82,'r',64)+'</svg>';
+}
+function slideIn(el){move(el,[{transform:'translateY(24px) scale(.96)',opacity:0},{transform:'none',opacity:1}],380)}
+
+function $(id){return document.getElementById(id)}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=rnd(0,i),x=a[i];a[i]=a[j];a[j]=x}return a}
+function answer(ok,html){var f=$('fb');f.innerHTML=html?'<div class="kidcard '+(ok?'ok':'no')+'">'+kid(ok?'happy':'sad')+'<div class="body">'+html+'</div></div>':'';
+  if(!html)return;slideIn(f.firstChild);if(ok)confetti(f);else shake(f);
+  if(f.getBoundingClientRect().bottom>innerHeight)f.scrollIntoView({block:'end',behavior:CALM?'auto':'smooth'})}
+var mode=0,N,cards,slots,big,done;
+function riddle(){N=rnd(1,9)*100+rnd(0,9)*10+rnd(0,9);
+  var c=shuffle(['എന്റെ <b>നൂറിന്റെ</b> സ്ഥാനത്ത് '+Math.floor(N/100),'എന്റെ <b>പത്തിന്റെ</b> സ്ഥാനത്ത് '+Math.floor(N/10)%10,'എന്റെ <b>ഒന്നിന്റെ</b> സ്ഥാനത്ത് '+N%10]);
+  $('work').innerHTML='<div class="riddle">'+c.map(function(x){return '<div>'+x+'</div>'}).join('')+'<div><b>ഞാൻ ആര്?</b></div></div><div class="ans" style="margin-top:.8rem"><input type="number" inputmode="numeric" id="ans" aria-label="ഉത്തരം"></div>';
+  $('ans').onkeydown=function(e){if(e.key==='Enter')$('check').click()}}
+function show(){
+  var used=slots.slice();
+  $('work').innerHTML='<p class="task">ഈ കാർഡുകൾ കൊണ്ട് <b>'+(big?'ഏറ്റവും വലിയ':'ഏറ്റവും ചെറിയ')+'</b> മൂന്നക്ക സംഖ്യ ഉണ്ടാക്കൂ.</p><div class="slots" style="margin:.8rem 0">'
+   +[0,1,2].map(function(i){return '<button type="button" data-slot="'+i+'" aria-label="സ്ഥാനം '+(i+1)+'">'+(used[i]===null?'':cards[used[i]])+'</button>'}).join('')+'</div><div class="cards">'
+   +cards.map(function(c,i){return '<button type="button" data-card="'+i+'"'+(used.indexOf(i)>=0?' disabled':'')+'>'+c+'</button>'}).join('')+'</div>'}
+function fresh(){done=false;$('check').hidden=false;answer(true,'');
+  if(mode===0){riddle();return}
+  var pool=shuffle([1,2,3,4,5,6,7,8,9]);cards=shuffle([pool[0],pool[1],Math.random()<.4?0:pool[2]]);big=true;slots=[null,null,null];show()}
+$('work').onclick=function(e){var b=e.target.closest('button');if(!b||mode!==1||done)return;
+  if(b.hasAttribute('data-card')){var k=slots.indexOf(null);if(k<0)return;slots[k]=+b.getAttribute('data-card')}
+  else slots[+b.getAttribute('data-slot')]=null;
+  answer(true,'');show()};
+$('check').onclick=function(){
+  if(done)return;
+  if(mode===0){var v=$('ans').value;if(v!==''&&+v===N){done=true;this.hidden=true;answer(true,'<div class="big">ശരി! ഞാൻ '+N+'</div><div>'+Math.floor(N/100)*100+' + '+(Math.floor(N/10)%10)*10+' + '+N%10+' = '+N+'</div>')}
+    else answer(false,'<div class="big">ഒന്നുകൂടി ആലോചിക്കൂ</div><div>ആദ്യം നൂറിന്റെ സ്ഥാനം, പിന്നെ പത്ത്, പിന്നെ ഒന്ന്.</div>');return}
+  if(slots.indexOf(null)>=0){answer(false,'<div class="big">മൂന്ന് കാർഡും വയ്ക്കൂ</div>');return}
+  var n=slots.map(function(i){return cards[i]});
+  if(n[0]===0){answer(false,'<div class="big">'+n.join('')+' മൂന്നക്ക സംഖ്യയല്ല</div><div>നൂറിന്റെ സ്ഥാനത്ത് പൂജ്യം വന്നാൽ എന്താകും?</div>');return}
+  var s=cards.slice().sort(function(a,b){return big?b-a:a-b});
+  if(!big&&s[0]===0){s[0]=s[1];s[1]=0}
+  if(n.join('')!==s.join('')){answer(false,'<div class="big">ഒന്നുകൂടി ശ്രമിക്കാം</div><div>നൂറിന്റെ സ്ഥാനത്ത് ഏത് കാർഡ് വേണം?</div>');return}
+  if(big){big=false;slots=[null,null,null];show();answer(true,'<div class="big">ശരി! ഏറ്റവും വലുത് '+n.join('')+'</div><div>ഇനി ഏറ്റവും ചെറിയ സംഖ്യ.</div>')}
+  else{done=true;this.hidden=true;answer(true,'<div class="big">ശരി! ഏറ്റവും ചെറുത് '+n.join('')+'</div><div>നിങ്ങൾ കണ്ട നിയമം സ്വന്തം വാക്കിൽ പറയൂ.</div>')}};
+function setMode(m){mode=m;$('m0').setAttribute('aria-pressed',m===0);$('m1').setAttribute('aria-pressed',m===1);fresh()}
+$('m0').onclick=function(){setMode(0)};$('m1').onclick=function(){setMode(1)};$('fresh').onclick=fresh;fresh();
+})();
+</script></body></html>
